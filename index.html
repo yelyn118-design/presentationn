@@ -1,0 +1,4533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IZ*ONE: Beyond the Group | C팀 지식그래프 연구 발표</title>
+  <meta name="description" content="2026학년도 2학기 디지털인문학응용 C팀 프로젝트 — 프로젝트 그룹 IZ*ONE(아이즈원)의 데뷔 이전부터 해체 후까지의 멤버 활동 네트워크 지식그래프 연구 발표 웹사이트" />
+  <meta property="og:title" content="IZ*ONE: Beyond the Group | C팀 지식그래프 연구 발표" />
+  <meta property="og:description" content="IZ*ONE: Mapping the Network of Members' Activities Before and After Disbandment" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-main: #F7B8D2;
+      --pink-light: #FFF0F6;
+      --pink-softer: #FFF8FB;
+      --pink-accent: #E88DB5;
+      --pink-deep: #B53D70;
+      --pink-deep-hover: #972B59;
+      --bg-white: #FFFFFF;
+      --text-main: #2F262B;
+      --text-muted: #5F4E56;
+      --text-subtle: #7C6972;
+      --border-soft: #F7B8D2;
+      --border-hairline: #F3DCE6;
+      --shadow-editorial: 0 16px 42px -18px rgba(181, 61, 112, 0.14);
+      --shadow-card: 0 8px 24px -12px rgba(181, 61, 112, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --font-serif: 'Cormorant Garamond', 'Noto Sans KR', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Shared Class Colors (Section 3 & Section 6 identical) */
+      --cls-person: #D64078;
+      --cls-agency: #7C5295;
+      --cls-group: #E06C88;
+      --cls-unit: #D9822B;
+      --cls-activity: #2E8B8B;
+      --cls-time: #64748B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-white);
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(247, 184, 210, 0.28) 0%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(circle at 90% 24%, rgba(255, 240, 246, 0.9) 0%, rgba(255, 255, 255, 0) 40%),
+        radial-gradient(circle at 20% 65%, rgba(247, 184, 210, 0.16) 0%, rgba(255, 255, 255, 0) 42%);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--pink-deep); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 9999;
+      background: var(--pink-deep);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .top-accent-strip {
+      height: 6px;
+      background: linear-gradient(90deg, #F7B8D2 0%, #E88DB5 50%, #F7B8D2 100%);
+      width: 100%;
+    }
+
+    /* Sticky Presentation Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 14px;
+      text-align: left;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .brand-btn:hover { transform: translateY(-1px); }
+
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-main) 100%);
+      border: 1.5px solid var(--pink-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--pink-deep);
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 1.5px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover {
+      background: var(--pink-softer);
+      color: var(--pink-deep);
+      border-color: var(--border-hairline);
+    }
+    .nav-link.is-active {
+      background: var(--pink-light);
+      color: var(--pink-deep);
+      border-color: var(--pink-main);
+      box-shadow: 0 2px 10px rgba(232, 141, 181, 0.2);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: var(--pink-light);
+      border: 1.5px solid var(--pink-main);
+      color: var(--pink-deep);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.98);
+      padding: 14px 24px 20px;
+    }
+    .mobile-drawer.is-open { display: block; }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-nav-list .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Main Layout */
+    .main-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .editorial-frame {
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-editorial);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-deep);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 2.7vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 6px 0 0;
+      max-width: 780px;
+    }
+
+    .sub-block {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .sub-block-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sub-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-light);
+      border: 1px solid var(--pink-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--pink-deep);
+      color: #FFFFFF;
+      border: 1.5px solid var(--pink-deep);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--pink-deep-hover);
+      border-color: var(--pink-deep-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(181, 61, 112, 0.4);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--pink-deep);
+      border: 1.5px solid var(--pink-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: var(--pink-light);
+      transform: translateY(-1px);
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .editorial-card.is-soft { background: var(--pink-softer); }
+    .editorial-card.is-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-editorial);
+      border-color: var(--pink-deep);
+    }
+
+    /* SECTION 1: HERO */
+    .masthead-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-spread {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .hero-copy-card {
+      background: linear-gradient(155deg, var(--pink-light) 0%, #FFFFFF 68%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-title-main {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 8px 0 10px;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle-ko {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin: 0 0 8px;
+      line-height: 1.38;
+    }
+
+    .hero-full-title-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .hero-meta-box {
+      background: var(--pink-softer);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .hero-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+    }
+    .hero-meta-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .hero-visual-card {
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-soft);
+      background: linear-gradient(150deg, #FFE8F1 0%, #FFFFFF 55%, #FBD8E7 100%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-svg-stage {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-caption {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .infographic-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .infographic-list li {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+    .info-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--pink-deep);
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* SECTION 2: RESEARCH DESIGN */
+    .member-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .member-card-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 10px;
+      text-align: center;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .member-card-btn:hover {
+      background: var(--pink-light);
+      border-color: var(--pink-deep);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+    .member-avatar-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F7B8D2, #D64078);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+    .member-card-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .member-card-path {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .scope-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .scope-in { background: #FCE7F1; color: #9F2055; border: 1px solid #F3B3CE; }
+    .scope-out { background: #F4F1F3; color: #574A51; border: 1px solid #D8CFD4; }
+
+    .rq-card {
+      background: linear-gradient(160deg, var(--pink-softer) 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      transition: all var(--transition);
+    }
+    .rq-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-deep);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    /* SECTION 3: DATA MODELING */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .pipeline-box {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+    }
+    .pipeline-step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+    .pipeline-box h4 {
+      margin: 4px 0 6px;
+      font-size: 1rem;
+    }
+    .pipeline-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .control-input, .control-select {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .control-input { min-width: 220px; flex: 1; }
+
+    .data-table-wrap {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      background: #FFFFFF;
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    table.editorial-table th {
+      background: var(--pink-light);
+      color: var(--pink-deep);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1.5px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    table.editorial-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+    table.editorial-table tr:last-child td { border-bottom: none; }
+
+    .class-dot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .class-def-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border-top-width: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .count-compare-line {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .count-chip {
+      background: var(--pink-softer);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 3px 8px;
+      color: var(--text-main);
+    }
+
+    .anatomy-panel {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 18px;
+    }
+    .anatomy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .soft-tab {
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-soft);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .soft-tab.is-active, .soft-tab:hover {
+      background: var(--pink-deep);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .schema-interactive-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .schema-svg-box {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .schema-info-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .schema-node-btn { cursor: pointer; transition: opacity 200ms ease; }
+    .schema-node-btn:hover { opacity: 0.88; }
+
+    /* SECTION 4: METHODOLOGY */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .workflow-step {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .workflow-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .pdcr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pdcr-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .pdcr-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* SECTION 5: ANALYSIS */
+    .rq-analysis-block {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-top: 24px;
+    }
+    .question-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .q-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .q-box.is-revised { border-color: var(--pink-main); background: #FFFDFD; }
+
+    .cypher-card {
+      background: #271E23;
+      color: #FCECF3;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 14px 0;
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .cypher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(247, 184, 210, 0.22);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: #F7B8D2;
+    }
+    .copy-cypher-btn {
+      background: rgba(247, 184, 210, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(247, 184, 210, 0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .copy-cypher-btn:hover { background: var(--pink-deep); }
+    .cypher-card pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+    .analysis-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .analysis-subcard {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .analysis-subcard h4 {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      color: var(--pink-deep);
+    }
+
+    /* SECTION 6: DATA EXPLORER */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+    .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .explorer-controls {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-right: 4px;
+    }
+    .preset-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--pink-main);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .preset-btn:hover, .preset-btn.is-active {
+      background: var(--pink-deep);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .query-insight-box {
+      background: #FFFFFF;
+      border-left: 4px solid var(--pink-deep);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 15px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .query-insight-box.is-visible { display: block; }
+
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .graph-stage-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      min-height: 580px;
+      box-shadow: var(--shadow-card);
+    }
+    #graphCanvas {
+      width: 100%;
+      height: 580px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #graphCanvas:active { cursor: grabbing; }
+
+    .graph-toolbar {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-soft);
+      padding: 6px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .graph-tool-btn {
+      background: var(--pink-softer);
+      border: 1px solid var(--border-hairline);
+      color: var(--pink-deep);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .graph-tool-btn:hover { background: var(--pink-main); color: #FFFFFF; }
+
+    .graph-legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.76rem;
+      max-width: calc(100% - 28px);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(47, 38, 43, 0.94);
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      display: none;
+      z-index: 10;
+      max-width: 240px;
+    }
+
+    .inspector-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 580px;
+      overflow-y: auto;
+    }
+    .inspector-class-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .inspector-node-title { font-size: 1.28rem; font-weight: 700; margin: 0; }
+    .prop-box {
+      background: var(--pink-softer);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    .edge-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .edge-item-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+    .edge-item-btn:hover { background: var(--pink-light); border-color: var(--pink-main); }
+    .edge-rel-tag { font-size: 0.74rem; font-weight: 700; color: var(--pink-deep); flex-shrink: 0; }
+
+    /* SECTION 7: CONCLUSION & TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .team-member-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+    }
+    .team-member-name { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; }
+    .team-member-dept { font-size: 0.82rem; font-weight: 600; color: var(--pink-deep); margin-bottom: 6px; }
+    .team-member-role { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--pink-softer);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 20px rgba(181, 61, 112, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      font-weight: 700;
+    }
+    .back-to-top.is-visible { display: flex; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 480ms ease, transform 480ms ease;
+    }
+    .reveal.is-revealed { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* SECTION 5.5: RESEARCH FINDINGS */
+    .findings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-top: 16px;
+    }
+    .findings-rq-card {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .findings-rq-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .findings-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-main);
+      background: #FFFFFF;
+      color: var(--pink-deep);
+    }
+    .findings-status-badge.is-good {
+      background: #EDFDF6;
+      border-color: #9EE0C3;
+      color: #166549;
+    }
+    .findings-status-badge.is-revised {
+      background: #FFF7EB;
+      border-color: #F4C889;
+      color: #8F4F06;
+    }
+    .findings-question-quote {
+      background: #FFFFFF;
+      border-left: 4px solid var(--pink-deep);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .rq1-tracks-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.8fr;
+      gap: 14px;
+    }
+    .rq1-track-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .track-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+    }
+    .path-flow-row {
+      background: var(--pink-softer);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+    }
+    .node-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      border: 1px solid var(--pink-main);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .node-pill-btn:hover {
+      background: var(--pink-deep);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+    .node-pill-btn.is-group {
+      border-color: var(--cls-group);
+      color: #A23451;
+      background: #FFF5F8;
+    }
+    .node-pill-btn.is-group:hover {
+      background: var(--cls-group);
+      color: #FFFFFF;
+    }
+    .node-pill-btn.is-agency {
+      border-color: #C7B2D6;
+      color: #5E3A75;
+      background: #FAF6FD;
+    }
+    .node-pill-btn.is-agency:hover {
+      background: var(--cls-agency);
+      color: #FFFFFF;
+    }
+    .flow-arrow-sep {
+      color: var(--pink-deep);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .member-tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .member-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--pink-softer);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    /* RQ2 Interactive Bipartite */
+    .rq2-interactive-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .rq2-diagram-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rq2-cluster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rq2-program-card {
+      border: 1.5px solid var(--border-hairline);
+      background: var(--pink-softer);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: all var(--transition);
+    }
+    .rq2-program-card.is-selected {
+      border-color: var(--cls-activity);
+      background: #F1FBFB;
+      box-shadow: 0 6px 18px -10px rgba(46, 139, 139, 0.35);
+    }
+    .rq2-prog-btn {
+      background: var(--cls-activity);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(46, 139, 139, 0.22);
+      transition: transform var(--transition), background var(--transition);
+      text-align: left;
+    }
+    .rq2-prog-btn:hover { transform: translateY(-1px); background: #226B6B; }
+    .rq2-member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .rq2-detail-panel {
+      background: #FFFFFF;
+      border: 1.5px solid #BCE0E0;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* RQ3 Hub-and-Spoke Comparison */
+    .rq3-units-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rq3-unit-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .rq3-unit-card:hover {
+      border-color: var(--cls-unit);
+      box-shadow: var(--shadow-card);
+    }
+    .rq3-hub-badge {
+      background: var(--cls-unit);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      transition: transform var(--transition);
+    }
+    .rq3-hub-badge:hover { transform: translateY(-1px); }
+    .rq3-spoke-members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Part 2: Question Evolution Timeline */
+    .q-evolution-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .q-evolution-row {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 0.9fr auto 1fr 0.95fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .q-evo-arrow {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-align: center;
+    }
+    .q-evo-cell {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+    }
+    .q-evo-cell.is-highlight {
+      border-color: var(--pink-main);
+      background: #FFFDFD;
+    }
+
+    /* Part 3: Validation 4-Step Cases */
+    .validation-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .validation-case-card {
+      background: var(--pink-softer);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .val-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .val-step-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .val-step-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-light);
+      padding: 3px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Part 4: Synthesis & Final Conclusion */
+    .answerability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .final-synthesis-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #FFF0F6 0%, #FFFFFF 100%);
+      border: 2px solid var(--pink-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .findings-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (max-width: 1160px) {
+      .desktop-nav { display: none; }
+      .mobile-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-spread,
+      .schema-interactive-wrap,
+      .explorer-workspace,
+      .analysis-split,
+      .rq1-tracks-grid,
+      .rq2-interactive-grid,
+      .validation-cases-grid { grid-template-columns: 1fr; }
+      .member-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .pipeline-steps,
+      .workflow-grid,
+      .pdcr-grid,
+      .rq3-units-grid,
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .q-evolution-row { grid-template-columns: 1fr; }
+      .q-evo-arrow { transform: rotate(90deg); }
+      .answerability-grid { grid-template-columns: 1fr; }
+      .controls-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .editorial-frame { padding: 20px 16px; border-radius: 22px; }
+      .hero-copy-card { padding: 24px 20px; }
+      .grid-2, .grid-3, .grid-4,
+      .hero-meta-strip,
+      .stats-strip,
+      .question-compare-grid,
+      .pipeline-steps,
+      .workflow-grid,
+      .pdcr-grid,
+      .rq3-units-grid,
+      .team-grid,
+      .controls-row { grid-template-columns: 1fr; }
+      .val-step-item { grid-template-columns: 1fr; gap: 5px; }
+      .member-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #graphCanvas, .graph-stage-card { min-height: 440px; height: 440px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#sec-overview" class="skip-link">본문 바로가기</a>
+  <div class="top-accent-strip" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#sec-overview" class="brand-btn" aria-label="메인 화면으로 이동">
+        <span class="brand-monogram" aria-hidden="true">KG</span>
+        <span class="brand-text">
+          <span class="brand-name">IZ*ONE NETWORK</span>
+          <span class="brand-sub">C TEAM</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="연구 발표 섹션 내비게이션">
+        <a href="#sec-overview" class="nav-link is-active" data-sec="sec-overview">Overview</a>
+        <a href="#sec-design" class="nav-link" data-sec="sec-design">Research Design</a>
+        <a href="#sec-modeling" class="nav-link" data-sec="sec-modeling">Data Modeling</a>
+        <a href="#sec-methodology" class="nav-link" data-sec="sec-methodology">Methodology</a>
+        <a href="#sec-analysis" class="nav-link" data-sec="sec-analysis">Analysis</a>
+        <a href="#sec-findings" class="nav-link" data-sec="sec-findings">Findings</a>
+        <a href="#sec-explorer" class="nav-link" data-sec="sec-explorer">Data Explorer</a>
+        <a href="#sec-conclusion" class="nav-link" data-sec="sec-conclusion">Conclusion</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="모바일 메뉴 열기"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-nav-list" role="navigation" aria-label="모바일 메뉴">
+        <a href="#sec-overview" class="nav-link" data-sec="sec-overview">1. Overview — 연구 개요</a>
+        <a href="#sec-design" class="nav-link" data-sec="sec-design">2. Research Design — 연구 기획 및 설정</a>
+        <a href="#sec-modeling" class="nav-link" data-sec="sec-modeling">3. Data Modeling — 데이터 모델링</a>
+        <a href="#sec-methodology" class="nav-link" data-sec="sec-methodology">4. Methodology — 데이터 구축 과정</a>
+        <a href="#sec-analysis" class="nav-link" data-sec="sec-analysis">5. Analysis — 연구 질문 및 분석</a>
+        <a href="#sec-findings" class="nav-link" data-sec="sec-findings">6. Research Findings — 연구 결과 및 해석</a>
+        <a href="#sec-explorer" class="nav-link" data-sec="sec-explorer">7. Data Explorer — 네트워크 탐색</a>
+        <a href="#sec-conclusion" class="nav-link" data-sec="sec-conclusion">8. Conclusion — 결론 및 연구 평가</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== SECTION 1: HOME / OVERVIEW ==================== -->
+    <section id="sec-overview" class="editorial-frame" aria-labelledby="heroTitle">
+      <div class="masthead-bar">
+        <span><strong>고려대학교 2026학년도 2학기</strong> · 디지털인문학응용 (COLA173-18)</span>
+        <span>Knowledge Graph DB Final Presentation · 문서번호 173-18-03</span>
+      </div>
+
+      <div class="hero-spread">
+        <div class="hero-copy-card">
+          <div>
+            <div class="section-eyebrow">Digital Humanities Knowledge Graph Project</div>
+            <h1 id="heroTitle" class="hero-title-main">IZ*ONE: Beyond the Group</h1>
+            <p class="hero-subtitle-ko">프로젝트 그룹 해체 이후 멤버들의 활동 네트워크 분석</p>
+            <p class="hero-full-title-note">
+              프로젝트 그룹 IZ*ONE(아이즈원)의 데뷔 이전부터 해체 후까지의 멤버들의 활동 네트워크<br />
+              <em>IZ*ONE: Mapping the Network of Members' Activities Before and After Disbandment</em>
+            </p>
+            <p class="hero-lead">
+              하나의 그룹에서 출발한 12명의 멤버는 해체 이후 어떤 경로로 나아갔을까? 이들의 소속, 재데뷔, 공동 활동을 지식그래프로 구축하고 관계망의 변화와 연결 양상을 탐색한다.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <a href="#research-overview-block" class="btn-primary">Explore Our Research →</a>
+            <a href="#sec-explorer" class="btn-secondary">네트워크 탐색 바로가기</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="hero-svg-stage" aria-hidden="true">
+            <svg viewBox="0 0 420 330" width="100%" style="max-width:400px;">
+              <defs>
+                <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F7B8D2" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="165" r="145" fill="url(#heroGlow)" />
+              <g id="heroConstellationLinks" stroke="#E88DB5" stroke-width="1.3" stroke-opacity="0.65"></g>
+              <g id="heroConstellationNodes"></g>
+              <circle cx="210" cy="165" r="40" fill="#B53D70" stroke="#FFFFFF" stroke-width="3" />
+              <text x="210" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-weight="700" font-size="16">IZ*ONE</text>
+              <text x="210" y="179" text-anchor="middle" fill="#FFE4EF" font-family="JetBrains Mono, monospace" font-size="9.5">12 MEMBERS</text>
+            </svg>
+          </div>
+          <div class="hero-visual-caption">
+            <span><strong>6 Classes · 6 Relations</strong> 기반 관계망 모델</span>
+            <span style="font-family:var(--font-mono); color:var(--pink-deep); font-weight:700;" id="heroNodeBadge">127 Nodes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-meta-strip">
+        <div class="hero-meta-box">
+          <div class="hero-meta-label">Course</div>
+          <div class="hero-meta-val">디지털인문학응용</div>
+        </div>
+        <div class="hero-meta-box">
+          <div class="hero-meta-label">Team</div>
+          <div class="hero-meta-val">C팀 (4인 공동 연구)</div>
+        </div>
+        <div class="hero-meta-box">
+          <div class="hero-meta-label">Period</div>
+          <div class="hero-meta-val">2026.10–12 (10주)</div>
+        </div>
+        <div class="hero-meta-box">
+          <div class="hero-meta-label">Method</div>
+          <div class="hero-meta-val">Knowledge Graph / Neo4j</div>
+        </div>
+      </div>
+
+      <div id="research-overview-block" class="sub-block reveal">
+        <div class="section-eyebrow">Ⅰ. Executive Summary</div>
+        <h2 class="section-title" style="font-size:1.55rem; margin-bottom:18px;">연구 개요 (Research Overview)</h2>
+        <div class="grid-2">
+          <article class="editorial-card is-soft">
+            <div class="section-eyebrow">Why We Started</div>
+            <h3 style="margin:0 0 6px; font-size:1.15rem;">Research Background (연구 배경)</h3>
+            <ul class="infographic-list">
+              <li><span class="info-num">01</span><span><strong>한시적 프로젝트 그룹의 특성:</strong> IZ*ONE은 활동 기간이 정해져 있었던 프로젝트 그룹으로, 활동 종료 시점을 기점으로 구조적인 전환이 발생했습니다.</span></li>
+              <li><span class="info-num">02</span><span><strong>다각화된 해체 이후 진로:</strong> 활동 종료 이후 멤버들은 서로 다른 소속사, 재데뷔 아이돌 그룹, 솔로 가수, 배우, 예능 등 다양한 영역으로 진로가 분화되었습니다.</span></li>
+              <li><span class="info-num">03</span><span><strong>기존 검색의 한계:</strong> 개별 멤버의 단편적 활동 정보는 확인할 수 있으나, 12명의 멤버·소속사·그룹·방송 활동 간 연결 관계를 종합적으로 파악하기는 어렵습니다.</span></li>
+            </ul>
+          </article>
+
+          <article class="editorial-card">
+            <div class="section-eyebrow">What We Built</div>
+            <h3 style="margin:0 0 6px; font-size:1.15rem;">Research Objective (연구 목적)</h3>
+            <ul class="infographic-list">
+              <li><span class="info-num">A</span><span><strong>멤버별 활동 경로의 구조화:</strong> 데뷔 전부터 해체 후까지 멤버들의 이력을 일관된 개체와 관계로 체계화합니다.</span></li>
+              <li><span class="info-num">B</span><span><strong>데뷔 전후 소속사·그룹 변화 추적:</strong> 13개 연예기획사와 5개 아이돌 그룹 간 소속 및 재데뷔 관계의 변동을 살펴봅니다.</span></li>
+              <li><span class="info-num">C</span><span><strong>해체 후 공동 활동 접점 파악:</strong> 예능·라디오·화보·광고 모델 등 공식 매체를 매개로 재연결되는 접점을 탐색합니다.</span></li>
+              <li><span class="info-num">D</span><span><strong>지식그래프 시각화:</strong> 개별 정보를 Neo4j 그래프 DB로 연결하여 관계망의 변화 양상을 직관적으로 분석합니다.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: RESEARCH DESIGN ==================== -->
+    <section id="sec-design" class="editorial-frame reveal" aria-labelledby="designTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Ⅱ &amp; Ⅲ. Subject, Scope &amp; Initial Questions</div>
+          <h2 id="designTitle" class="section-title">연구 기획 및 설정 (Research Design)</h2>
+          <p class="section-desc">기획서의 대상 선정, 포함/제외 범위 정의, 그리고 연구의 출발점이 된 3가지 초기 핵심 질문을 정리했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 2-1 Subject -->
+      <div>
+        <h3 class="sub-block-title"><span class="sub-num">2-1</span> 연구 대상 선정 — Research Subject: IZ*ONE</h3>
+        <div class="grid-4" style="margin-top:12px;">
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong style="color:var(--pink-deep); font-size:0.86rem;">선정 이유 01</strong>
+            <div style="font-weight:700; margin:4px 0;">프로젝트 그룹의 특수성</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">정해진 활동 기간과 해체라는 명확한 분기점을 가진 네트워크 사례</div>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong style="color:var(--pink-deep); font-size:0.86rem;">선정 이유 02</strong>
+            <div style="font-weight:700; margin:4px 0;">다양한 분야로의 진출</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">그룹 재데뷔(IVE·LE SSERAFIM·SAY MY NAME), 솔로, 배우 등 경로 분화</div>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong style="color:var(--pink-deep); font-size:0.86rem;">선정 이유 03</strong>
+            <div style="font-weight:700; margin:4px 0;">소속 및 활동 변화</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">데뷔 전 일본/한국 그룹·기획사에서 해체 후 새 소속사 이동 추적</div>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong style="color:var(--pink-deep); font-size:0.86rem;">선정 이유 04</strong>
+            <div style="font-weight:700; margin:4px 0;">공동 활동 기록의 풍부함</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">예능·라디오·화보·경연 유닛 등 다층적 관계 연결 가능성</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:18px 0 6px;">
+          <strong>IZ*ONE 멤버 12인 네트워크 바로가기</strong> — 멤버 카드를 클릭하면 하단 <em>Data Explorer</em>에서 해당 멤버 중심의 관계망이 즉시 강조됩니다.
+        </p>
+        <div class="member-cards-grid" id="designMembersGrid"></div>
+      </div>
+
+      <!-- 2-2 Scope -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">2-2</span> 연구 범위 설정 (Scope Definition)</h3>
+        <div class="editorial-card is-soft" style="padding:14px 20px; margin:12px 0 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="color:var(--pink-deep);">기준 시점 (Temporal Scope)</strong>
+            <span style="margin-left:10px; font-size:0.93rem;">프로듀스48 방영이 시작된 <strong>2018년 6월 15일</strong>부터 <strong>자료 조사 기준일</strong>까지</span>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);">2018.06.15 ~ 2026</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="editorial-card">
+            <span class="scope-badge scope-in">In Scope · 포함 범위</span>
+            <h4 style="margin:0 0 10px; font-size:1.05rem;">분석 대상에 포함되는 데이터</h4>
+            <ul style="margin:0; padding-left:18px; font-size:0.91rem; display:flex; flex-direction:column; gap:6px;">
+              <li>멤버들의 데뷔 전·후 연예기획사 소속 관계</li>
+              <li>데뷔 전 소속 그룹(HKT48, AKB48) 및 해체 후 재데뷔 그룹</li>
+              <li>해체 후 데뷔 양상(아이돌 그룹 재데뷔, 솔로 가수, 배우 활동 경로)</li>
+              <li>프로듀스48 경연 유닛 참여 정보(1차·2차·3차·파이널)</li>
+              <li>해체 이후 공식 대면 공동 출연 및 광고 모델 활동</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card" style="background:#FAF8F9; border-color:#E5D9DF;">
+            <span class="scope-badge scope-out">Out of Scope · 제외 범위</span>
+            <h4 style="margin:0 0 10px; font-size:1.05rem;">명확한 범위를 위해 제외한 항목</h4>
+            <ul style="margin:0; padding-left:18px; font-size:0.91rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;">
+              <li>개별 앨범 및 수록곡 세부 정보</li>
+              <li>그룹 내 포지션(메인보컬, 센터 등)</li>
+              <li>사적인 친분 관계 및 비공식 일화</li>
+              <li>현재 같은 재데뷔 그룹 내 동반 활동 및 비공식·비대면 활동</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2-3 Initial Research Questions -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">2-3</span> 초기 연구 질문 (Initial Research Questions)</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 16px;">단순 속성 조회가 아니라 두 개 이상의 관계를 따라가야 답할 수 있는 3가지 핵심 질문을 설정했습니다. 각 카드를 클릭하면 분석 결과로 이동합니다.</p>
+        <div class="grid-3">
+          <a href="#rq1-analysis" class="rq-card">
+            <div>
+              <div class="section-eyebrow">RQ1 · 활동 경로의 분화</div>
+              <h4 style="margin:4px 0 8px; font-size:1.05rem;">진로 및 소속 변화 추적</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">"아이즈원 해체 이후 멤버들은 솔로, 그룹 재데뷔, 배우, 예능 등 어떤 활동 경로로 분화되었는가?"</p>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--pink-deep);">필요 관계: 소속되었다, 재데뷔하였다, 출연하였다 →</div>
+          </a>
+
+          <a href="#rq2-analysis" class="rq-card">
+            <div>
+              <div class="section-eyebrow">RQ2 · 해체 이후 협업</div>
+              <h4 style="margin:4px 0 8px; font-size:1.05rem;">매개 활동 기반 연결 탐색</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">"멤버들의 해체 이후 활동에서 소속사·그룹·방송·음악 활동을 매개로 협업이 어떻게 진행되었는가?"</p>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--pink-deep);">필요 관계: 출연하였다, 선발되었다 (질문 수정 과정 포함) →</div>
+          </a>
+
+          <a href="#rq3-analysis" class="rq-card">
+            <div>
+              <div class="section-eyebrow">RQ3 · 유닛 조합의 패턴</div>
+              <h4 style="margin:4px 0 8px; font-size:1.05rem;">프로듀스48 경연 네트워크</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">"프로듀스48 방영 당시 유닛 조합에 반복되는 패턴이 있는가?"</p>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--pink-deep);">필요 관계: 참여하였다 (질문 수정 과정 포함) →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: DATA MODELING ==================== -->
+    <section id="sec-modeling" class="editorial-frame reveal" aria-labelledby="modelingTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Ⅳ. Data Model &amp; Ontology Design</div>
+          <h2 id="modelingTitle" class="section-title">데이터 모델링 (Data Modeling)</h2>
+          <p class="section-desc">원자료에서 고유명사와 동사를 추출하여 개체(Instance), 클래스(Class), 관계(Relationship), 속성(Property), 개념도까지 단계적으로 구조화한 설계 과정입니다.</p>
+        </div>
+      </div>
+
+      <!-- 3-1 Instance Extraction -->
+      <div>
+        <h3 class="sub-block-title"><span class="sub-num">3-1</span> 개체 추출 (Instance Extraction)</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0;">나무위키 원문 자료에 등장하는 고유명사를 있는 그대로 식별한 뒤, 공통 범주에 따라 클래스를 부여하고 중복 없는 그래프 노드로 변환했습니다.</p>
+
+        <div class="pipeline-steps">
+          <div class="pipeline-box">
+            <span class="pipeline-step-tag">STEP 01</span>
+            <h4>원자료 수집</h4>
+            <p>나무위키 IZ*ONE 및 멤버별 문서에서 소속, 데뷔, 출연 기록 문장 확보</p>
+          </div>
+          <div class="pipeline-box">
+            <span class="pipeline-step-tag">STEP 02</span>
+            <h4>개체(명사) 식별</h4>
+            <p>예: '권은비', '스타쉽엔터테인먼트', '아이브', '너무너무너무 1조', '문명특급'</p>
+          </div>
+          <div class="pipeline-box">
+            <span class="pipeline-step-tag">STEP 03</span>
+            <h4>클래스 분류</h4>
+            <p>인물 · 연예기획사 · 아이돌그룹 · 유닛 · 해체 후 활동 · 시간으로 범주화</p>
+          </div>
+          <div class="pipeline-box">
+            <span class="pipeline-step-tag">STEP 04</span>
+            <h4>노드 생성</h4>
+            <p>표기 기준표(한국어·공식 명칭) 검증 후 고유 ID를 부여해 Neo4j 노드로 생성</p>
+          </div>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="table-controls">
+            <input type="search" id="instanceSearchInput" class="control-input" placeholder="개체명 또는 속성 검색 (예: 권은비, 스타쉽, 르세라핌, 문명특급)..." aria-label="개체 목록 검색" />
+            <select id="instanceClassFilter" class="control-select" aria-label="개체 클래스 필터">
+              <option value="ALL">모든 클래스 보기</option>
+            </select>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); font-weight:600;" id="instanceCountDisplay"></div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>개체명</th>
+                <th>클래스</th>
+                <th>설명</th>
+                <th>주요 속성</th>
+              </tr>
+            </thead>
+            <tbody id="instanceTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="instanceTableFootnote"></span>
+          <button type="button" class="btn-secondary" id="toggleAllInstancesBtn" style="padding:7px 14px; font-size:0.82rem;">전체 127개 개체 펼치기</button>
+        </div>
+      </div>
+
+      <!-- 3-2 Class Definition -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">3-2</span> 클래스 정의 (Class Definition)</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 16px;">
+          추출한 개체들을 의미론적 기준에 따라 <strong>6개 클래스</strong>로 묶었습니다. 아래 색상은 <strong>Section 6 Data Explorer</strong>와 동일하게 적용됩니다.<br />
+          <small style="color:var(--pink-deep);">※ 건수 구분 안내: 기획서 클래스 정의표의 예상 합계는 126건으로 기재되었으나, 기획서 개체 추출표의 해체 후 활동 실수록 행은 74건(최종 데이터 127개 노드)입니다. 아래 카드에서 두 수치를 구분해 표시합니다.</small>
+        </p>
+        <div class="grid-3" id="classDefGrid"></div>
+      </div>
+
+      <!-- 3-3 Relationship Definition -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">3-3</span> 관계 정의 (Relationship Definition)</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 16px;">
+          자료의 서술어(동사)를 기반으로 방향성을 가진 6개의 명확한 관계 유형을 정의했습니다. '관련있다'와 같은 모호한 표현을 배제하여 다중 관계 질의가 가능하도록 설계했습니다.
+        </p>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="data-table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>관계명</th>
+                  <th>시작 → 도착</th>
+                  <th>의미</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>소속되었다</strong></td>
+                  <td>인물 → 연예기획사</td>
+                  <td>멤버가 데뷔 전·후 특정 연예기획사에 소속되었음을 의미</td>
+                </tr>
+                <tr>
+                  <td><strong>재데뷔하였다</strong></td>
+                  <td>인물 → 아이돌그룹 / 시간</td>
+                  <td>해체 후 특정 그룹 또는 연도에 재데뷔했음을 의미</td>
+                </tr>
+                <tr>
+                  <td><strong>활동하였다</strong></td>
+                  <td>인물 → 아이돌그룹</td>
+                  <td>데뷔 전후 기존 그룹(HKT48, AKB48)에서 활동했음을 의미</td>
+                </tr>
+                <tr>
+                  <td><strong>참여하였다</strong></td>
+                  <td>인물 → 유닛</td>
+                  <td>프로듀스48 경연에서 특정 곡의 유닛에 참여했음을 의미</td>
+                </tr>
+                <tr>
+                  <td><strong>출연하였다</strong></td>
+                  <td>인물 → 해체 후 활동</td>
+                  <td>해체 후 멤버들이 동일한 방송·라디오·화보·무대에 출연했음을 의미</td>
+                </tr>
+                <tr>
+                  <td><strong>선발되었다</strong></td>
+                  <td>인물 → 해체 후 활동</td>
+                  <td>해체 후 멤버들이 동일한 브랜드 광고 모델로 선발되었음을 의미</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="editorial-card is-soft" style="padding:20px;">
+            <div class="section-eyebrow">Verified Edge Examples</div>
+            <h4 style="margin:2px 0 12px; font-size:1rem;">실제 데이터 기반 관계 연결 예시</h4>
+            <svg viewBox="0 0 430 290" width="100%" role="img" aria-label="실제 관계 연결 미니 다이어그램">
+              <defs>
+                <marker id="arrowPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#B53D70" />
+                </marker>
+              </defs>
+              <g font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700">
+                <!-- Row 1: 안유진 -> 재데뷔하였다 -> 아이브 -->
+                <rect x="8" y="14" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="34" text-anchor="middle" fill="#FFF">안유진</text>
+                <line x1="122" y1="30" x2="270" y2="30" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="23" text-anchor="middle" fill="#B53D70" font-size="10">재데뷔하였다</text>
+                <rect x="276" y="14" width="142" height="32" rx="16" fill="#E06C88" />
+                <text x="347" y="34" text-anchor="middle" fill="#FFF">아이브 (IVE)</text>
+
+                <!-- Row 2: 권은비 -> 소속되었다 -> 알비더블유 -->
+                <rect x="8" y="64" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="84" text-anchor="middle" fill="#FFF">권은비</text>
+                <line x1="122" y1="80" x2="270" y2="80" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="73" text-anchor="middle" fill="#B53D70" font-size="10">소속되었다</text>
+                <rect x="276" y="64" width="142" height="32" rx="16" fill="#7C5295" />
+                <text x="347" y="84" text-anchor="middle" fill="#FFF">알비더블유</text>
+
+                <!-- Row 3: 미야와키 사쿠라 -> 활동하였다 -> HKT48 -->
+                <rect x="8" y="114" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="134" text-anchor="middle" fill="#FFF">미야와키 사쿠라</text>
+                <line x1="122" y1="130" x2="270" y2="130" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="123" text-anchor="middle" fill="#B53D70" font-size="10">활동하였다</text>
+                <rect x="276" y="114" width="142" height="32" rx="16" fill="#E06C88" />
+                <text x="347" y="134" text-anchor="middle" fill="#FFF">HKT48</text>
+
+                <!-- Row 4: 장원영 -> 참여하였다 -> 너무너무너무 1조 -->
+                <rect x="8" y="164" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="184" text-anchor="middle" fill="#FFF">장원영</text>
+                <line x1="122" y1="180" x2="270" y2="180" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="173" text-anchor="middle" fill="#B53D70" font-size="10">참여하였다</text>
+                <rect x="276" y="164" width="142" height="32" rx="16" fill="#D9822B" />
+                <text x="347" y="184" text-anchor="middle" fill="#FFF">너무너무너무 1조</text>
+
+                <!-- Row 5: 최예나 -> 출연하였다 -> 문명특급 -->
+                <rect x="8" y="214" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="234" text-anchor="middle" fill="#FFF">최예나</text>
+                <line x1="122" y1="230" x2="270" y2="230" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="223" text-anchor="middle" fill="#B53D70" font-size="10">출연하였다</text>
+                <rect x="276" y="214" width="142" height="32" rx="16" fill="#2E8B8B" />
+                <text x="347" y="234" text-anchor="middle" fill="#FFF">문명특급</text>
+
+                <!-- Row 6: 권은비 -> 선발되었다 -> 서든어택 -->
+                <rect x="8" y="254" width="110" height="32" rx="16" fill="#D64078" />
+                <text x="63" y="274" text-anchor="middle" fill="#FFF">권은비</text>
+                <line x1="122" y1="270" x2="270" y2="270" stroke="#B53D70" stroke-width="1.8" marker-end="url(#arrowPink)" />
+                <text x="196" y="263" text-anchor="middle" fill="#B53D70" font-size="10">선발되었다</text>
+                <rect x="276" y="254" width="142" height="32" rx="16" fill="#2E8B8B" />
+                <text x="347" y="274" text-anchor="middle" fill="#FFF">서든어택</text>
+              </g>
+            </svg>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:10px 0 0;">
+              <strong>참고:</strong> 기획서 초기 질문 표의 구어적 표현(<code>데뷔하였다</code>, <code>유닛을 이뤘다</code>)은 실제 모델링 및 Neo4j DB에서 <code>재데뷔하였다</code>, <code>참여하였다</code>로 정식 명명되었으며, DB 내 라벨은 <code>해체후활동</code>으로도 사용되었습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-4 Property Definition -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">3-4</span> 속성 정의 (Property Definition)</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 14px;">
+          관계로 연결되지 않고 각 노드 자체에 귀속되는 부가 정보만 속성(Property)으로 저장했습니다. 아래 표는 기획서 속성 정의 및 실제 Neo4j Cypher 질의에서 확인된 속성명입니다.
+        </p>
+
+        <div class="data-table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>대상 클래스</th>
+                <th>실제 사용 속성명</th>
+                <th>설명</th>
+                <th>데이터 내 실제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>인물</strong></td>
+                <td><code>id</code>, <code>name</code>, <code>설명</code>, <code>진로</code>, <code>소속사</code></td>
+                <td>고유 식별자, 한국어 표기 이름 및 해체 후 활동 방향</td>
+                <td><code>p.id = "C..."</code>, <code>name = "안유진"</code>, <code>진로 = "아이브(IVE) 리더(2021)"</code></td>
+              </tr>
+              <tr>
+                <td><strong>아이돌그룹</strong></td>
+                <td><code>name</code>, <code>데뷔일 / 데뷔년도</code>, <code>구분</code></td>
+                <td>그룹 공식 명칭, 데뷔 시점(필수 속성), 데뷔 전/후 구분</td>
+                <td><code>아이브 (2021)</code>, <code>르세라핌 (2022)</code>, <code>세이마이네임 (2024)</code>, <code>HKT48 (2013)</code></td>
+              </tr>
+              <tr>
+                <td><strong>해체 후 활동</strong></td>
+                <td><code>name</code>, <code>분류 / 장르</code>, <code>연도</code>, <code>참여멤버</code></td>
+                <td>예능·라디오·화보·공연·모델 등 활동 유형과 연도</td>
+                <td><code>문명특급 (장르: 예능, 연도: 2021년)</code>, <code>파리바게뜨 (분류: 모델, 연도: 2025년)</code></td>
+              </tr>
+              <tr>
+                <td><strong>유닛</strong></td>
+                <td><code>name</code>, <code>라운드</code>, <code>참여멤버</code></td>
+                <td>프로듀스48 경연 단계(1차·2차·3차·파이널) 정보</td>
+                <td><code>너무너무너무 1조 (라운드: 프로듀스 48 1차 경연곡)</code></td>
+              </tr>
+              <tr>
+                <td><strong>전체 노드</strong></td>
+                <td><code>출처</code></td>
+                <td>데이터 품질 기준표상 전체 노드 출처 기재 원칙</td>
+                <td><code>나무위키 (namu.wiki/w/IZ*ONE)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="anatomy-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <strong style="font-size:0.96rem;">개체 · 관계 · 속성 구조 비교 인터랙션</strong>
+            <span style="font-size:0.82rem; color:var(--text-muted);">버튼을 클릭해 각 구성 요소의 차이를 확인하세요</span>
+          </div>
+          <div class="anatomy-tabs" role="tablist" aria-label="그래프 구성 요소 강조 선택">
+            <button type="button" class="soft-tab is-active" data-anatomy="node">개체 (Node)</button>
+            <button type="button" class="soft-tab" data-anatomy="rel">관계 (Relationship)</button>
+            <button type="button" class="soft-tab" data-anatomy="prop">속성 (Property)</button>
+          </div>
+          <div id="anatomyDiagramStage"></div>
+        </div>
+      </div>
+
+      <!-- 3-5 Conceptual Schema -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">3-5</span> 데이터 모델 개념도 (Conceptual Data Model)</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 16px;">
+          127개 실제 인스턴스를 보여주는 Data Explorer와 달리, 전체 데이터베이스의 뼈대(온톨로지 스키마)를 추상화한 개념도입니다. 각 클래스를 클릭하면 연결 가능한 관계 유형을 확인할 수 있습니다.
+        </p>
+
+        <div class="schema-interactive-wrap">
+          <div class="schema-svg-box">
+            <svg viewBox="0 0 540 310" width="100%" role="img" aria-label="IZ*ONE 지식그래프 개념적 스키마">
+              <defs>
+                <marker id="schemaArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C5970" />
+                </marker>
+              </defs>
+              <!-- Edges -->
+              <g stroke="#8C5970" stroke-width="1.8" fill="none" marker-end="url(#schemaArrow)">
+                <path d="M 162 135 L 312 52" />
+                <path d="M 162 146 L 312 108" />
+                <path d="M 162 155 L 312 155" />
+                <path d="M 162 164 L 312 204" />
+                <path d="M 162 175 L 312 258" />
+              </g>
+              <g font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="#B53D70" text-anchor="middle">
+                <text x="234" y="84">소속되었다</text>
+                <text x="238" y="121">재데뷔하였다</text>
+                <text x="238" y="150">재데뷔하였다 / 활동하였다</text>
+                <text x="238" y="182">참여하였다</text>
+                <text x="234" y="232">출연하였다 / 선발되었다</text>
+              </g>
+              <!-- Class Nodes -->
+              <g font-family="Noto Sans KR, sans-serif" font-weight="700" text-anchor="middle">
+                <g class="schema-node-btn" data-schema-cls="인물">
+                  <rect x="20" y="125" width="142" height="58" rx="18" fill="#D64078" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="91" y="151" fill="#FFFFFF" font-size="13">인물 (Person)</text>
+                  <text x="91" y="169" fill="#FFE4EF" font-size="10">IZ*ONE 멤버 12명</text>
+                </g>
+
+                <g class="schema-node-btn" data-schema-cls="연예기획사">
+                  <rect x="318" y="26" width="196" height="44" rx="14" fill="#7C5295" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="416" y="53" fill="#FFFFFF" font-size="12">장소 · 연예기획사 (13)</text>
+                </g>
+
+                <g class="schema-node-btn" data-schema-cls="시간">
+                  <rect x="318" y="84" width="196" height="42" rx="14" fill="#64748B" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="416" y="109" fill="#FFFFFF" font-size="12">시간 · 재데뷔 연도 (3)</text>
+                </g>
+
+                <g class="schema-node-btn" data-schema-cls="아이돌그룹">
+                  <rect x="318" y="136" width="196" height="42" rx="14" fill="#E06C88" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="416" y="161" fill="#FFFFFF" font-size="12">아이돌그룹 (5)</text>
+                </g>
+
+                <g class="schema-node-btn" data-schema-cls="유닛">
+                  <rect x="318" y="188" width="196" height="42" rx="14" fill="#D9822B" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="416" y="213" fill="#FFFFFF" font-size="12">경연 유닛 · 프로듀스48 (20)</text>
+                </g>
+
+                <g class="schema-node-btn" data-schema-cls="해체 후 활동">
+                  <rect x="318" y="240" width="196" height="44" rx="14" fill="#2E8B8B" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="416" y="267" fill="#FFFFFF" font-size="12">해체 후 활동 (74)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="schema-info-box" id="schemaInfoBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: METHODOLOGY ==================== -->
+    <section id="sec-methodology" class="editorial-frame reveal" aria-labelledby="methodologyTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Ⅴ &amp; Ⅵ &amp; Ⅷ. Data Collection &amp; Quality Assurance</div>
+          <h2 id="methodologyTitle" class="section-title">데이터 구축 과정 (Methodology)</h2>
+          <p class="section-desc">6주차 설계부터 16주차 최종 보고까지 10주간의 연구 워크플로, 데이터 편찬 분담, 그리고 실제 DB 구축 중 발생한 오류 수정 사례입니다.</p>
+        </div>
+      </div>
+
+      <!-- 4-1 Workflow -->
+      <div>
+        <h3 class="sub-block-title"><span class="sub-num">4-1</span> Research Workflow (8단계 연구 공정)</h3>
+        <div class="workflow-grid" style="margin-top:14px;">
+          <div class="workflow-step"><span class="workflow-step-num">01 · 대상 및 질문 설정</span><strong>주제 선정 &amp; RQ 수립</strong><span style="font-size:0.83rem; color:var(--text-muted);">IZ*ONE 12인 선정 및 3대 핵심 질문 도출 (6주)</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">02 · 데이터 수집</span><strong>나무위키 기반 자료 조사</strong><span style="font-size:0.83rem; color:var(--text-muted);">소속사·그룹·유닛·해체 후 활동 분담 수집</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">03 · 개체 및 관계 설계</span><strong>6 클래스·6 관계 확정</strong><span style="font-size:0.83rem; color:var(--text-muted);">중간 검토 및 설계 확정안 발표 (7주)</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">04 · 데이터 정리 및 입력</span><strong>Google Sheets 편찬</strong><span style="font-size:0.83rem; color:var(--text-muted);">표기 기준표 대조 및 1차 DB 구조화 (8주)</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">05 · Neo4j DB 구축</span><strong>노드·관계 적재</strong><span style="font-size:0.83rem; color:var(--text-muted);">Cypher 적재 코드를 통한 그래프 데이터베이스 구축</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">06 · Cypher 질의 작성</span><strong>연구 질문 쿼리 실행</strong><span style="font-size:0.83rem; color:var(--text-muted);">RQ1~RQ3 검증용 Cypher 질의문 작성 (9주)</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">07 · 해석 및 검증</span><strong>질문 수정 &amp; 오류 진단</strong><span style="font-size:0.83rem; color:var(--text-muted);">결과 표·그래프 대조 및 질의 한계 점검 (10~11주)</span></div>
+          <div class="workflow-step"><span class="workflow-step-num">08 · 정제 및 최종 시각화</span><strong>포트폴리오 &amp; 웹 발표</strong><span style="font-size:0.83rem; color:var(--text-muted);">품질 개선 DB 확정 및 최종 결과 보고 (12~16주)</span></div>
+        </div>
+      </div>
+
+      <!-- 4-2 Data Collection -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">4-2</span> 데이터 수집 및 구축</h3>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="editorial-card is-soft">
+            <h4 style="margin:0 0 10px; color:var(--pink-deep);">출처 및 분담 수집 항목 (나무위키 기반)</h4>
+            <ul style="margin:0; padding-left:18px; font-size:0.9rem; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>재데뷔한 그룹명:</strong> 나무위키 검색을 통해 해체 후 재데뷔 그룹 수집</li>
+              <li><strong>데뷔 전후 소속사:</strong> 멤버별 이전·현재 연예기획사 변동 이력 수집</li>
+              <li><strong>해체 후 데뷔 년도:</strong> 솔로·배우·그룹 재데뷔 시점 추출</li>
+              <li><strong>프로듀스48 당시 유닛:</strong> 1차~파이널 20개 경연곡 단위 참여 이력 수집</li>
+              <li><strong>해체 후 활동:</strong> 공식 대면 공동 출연 예능·라디오·화보·광고 모델 수집</li>
+            </ul>
+          </div>
+          <div class="editorial-card">
+            <h4 style="margin:0 0 10px; color:var(--pink-deep);">그래프 데이터베이스 변환 및 AI 도구 활용</h4>
+            <p style="font-size:0.9rem; margin:0 0 10px;">
+              수집된 비정형 텍스트는 팀 공용 스프레드시트(<code>(월) C팀_그룹 IZ*ONE</code>)에서 고유 ID와 시작·도착 노드로 정형화한 뒤 Neo4j에 입력했습니다.
+            </p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+              <strong>AI 도구(ChatGPT) 활용 및 검증:</strong> 데이터 모델 개념도 초안, Cypher 입력·질의문 작성, 시각화 보조 단계에 활용했으며, 모든 생성 결과는 나무위키 원문 및 뉴스 기사와 대조하고 Neo4j에서 직접 실행하여 관계 연결 여부를 교차 검증했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-3 Data Quality Management -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">4-3</span> 데이터 품질 관리 및 오류 수정 사례</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 14px;">
+          기획서에서 도출한 4대 위험요인(표기 차이로 인한 중복 노드, 잦은 데뷔 연도 혼란, 2차 출처 사실 확인, 해체 후 활동량 폭증)을 통제하기 위해 <strong>한국어·공식 명칭 표기 기준표</strong>, <strong>전체 노드 출처 기재</strong>, <strong>공식·대면 활동 필터링</strong> 원칙을 적용했습니다.
+        </p>
+
+        <div class="editorial-card is-soft">
+          <div class="section-eyebrow">Real Error Correction Case Study</div>
+          <h4 style="margin:2px 0 8px; font-size:1.05rem;">사례: 'ロクいち！福岡' 노드 연결 누락 및 쿼리 결과 불일치 진단</h4>
+          <div class="pdcr-grid">
+            <div class="pdcr-card">
+              <span class="pdcr-tag">1. Problem</span>
+              <p style="margin:0; font-size:0.86rem;">해체 후 활동 시각화 중 총 5건의 활동 중 4건만 그래프에 나타나고 <code>ロクいち！福岡</code>가 연결되지 않는 누락 현상을 발견했습니다.</p>
+            </div>
+            <div class="pdcr-card">
+              <span class="pdcr-tag">2. Diagnosis</span>
+              <p style="margin:0; font-size:0.86rem;">점검 결과 두 가지 원인을 구분했습니다. (1) 공동 출연 쿼리와 개별 포함 쿼리의 범위 차이, (2) 스프레드시트 내 해당 활동의 <code>target_id</code>가 <code>A01</code> 대신 <code>A02</code>로 오기재된 매핑 오류.</p>
+            </div>
+            <div class="pdcr-card">
+              <span class="pdcr-tag">3. Correction</span>
+              <p style="margin:0; font-size:0.86rem;">원천 스프레드시트의 <code>target_id</code>를 <code>A01</code>로 정정하고, 분석 목적에 맞춰 공동 출연 전용 쿼리(<code>p1.id &lt; p2.id</code>)와 전체 출연 쿼리를 분리 적용했습니다.</p>
+            </div>
+            <div class="pdcr-card">
+              <span class="pdcr-tag">4. Result</span>
+              <p style="margin:0; font-size:0.86rem;">재실행 결과 노드 12개(인물 7, 해체후활동 5)와 관계 12건이 모두 정상 연결되어 <code>ロクいち！福岡</code>가 그래프에 복원되었습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: ANALYSIS ==================== -->
+    <section id="sec-analysis" class="editorial-frame reveal" aria-labelledby="analysisTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Cypher Queries, Revisions &amp; Interpretation</div>
+          <h2 id="analysisTitle" class="section-title">연구 질문 및 분석 (Analysis)</h2>
+          <p class="section-desc">실제 Neo4j에서 실행한 Cypher 질의문과 실행 결과, 초기 질문이 수정된 이유, 그리고 과장 없는 해석 및 한계를 단계별로 제시합니다.</p>
+        </div>
+      </div>
+
+      <!-- 5-1 RQ1 -->
+      <article id="rq1-analysis" class="rq-analysis-block" style="margin-top:0;">
+        <div class="section-eyebrow">5-1 · RQ1 Analysis</div>
+        <h3 style="margin:2px 0 6px; font-size:1.25rem;">RQ1. 해체 이후 활동 경로의 분화</h3>
+        <p style="margin:0 0 10px; font-size:0.95rem;"><strong>연구 질문:</strong> "아이즈원 해체 이후 멤버들은 솔로, 그룹 재데뷔, 배우, 예능 등 어떤 활동 경로로 분화되었는가?"</p>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted);"><strong>분석에 사용한 관계:</strong> <code>소속되었다</code>, <code>재데뷔하였다</code>, <code>출연하였다</code> (보조 경로 확인 시 <code>관리된다</code> 포함)</p>
+
+        <div class="cypher-card">
+          <div class="cypher-header">
+            <span>실제 실행 Cypher 질의 — 1) 활동 유형별 멤버 수 집계 및 경로 시각화 (기획서 Q1 스크린샷 원문)</span>
+            <button type="button" class="copy-cypher-btn" data-copy-target="cypher-q1">코드 복사</button>
+          </div>
+          <pre id="cypher-q1">// [질의 1-A] 멤버별 활동 유형 집계
+MATCH (p:인물)
+WHERE p.id STARTS WITH 'C'
+OPTIONAL MATCH (p)-[r]->(target)
+WHERE type(r) IN ['재데뷔하였다', '출연하였다']
+WITH p,
+  CASE
+    WHEN type(r) = '재데뷔하였다' THEN '그룹 재데뷔'
+    WHEN type(r) = '출연하였다' THEN target.장르
+    ELSE '활동 정보 없음'
+  END AS 활동유형
+RETURN 활동유형,
+  count(DISTINCT p) AS 멤버수,
+  collect(DISTINCT p.name) AS 멤버목록
+ORDER BY 멤버수 DESC;
+
+// [질의 1-B] 멤버별 활동 경로 네트워크 시각화
+MATCH (p:인물)-[r]->(target)
+WHERE p.id STARTS WITH 'C'
+  AND type(r) IN ['재데뷔하였다', '출연하였다', '소속되었다']
+RETURN p, r, target;</pre>
+        </div>
+
+        <div class="analysis-split">
+          <div class="analysis-subcard">
+            <h4>질의 실행 결과 &amp; 경로 시각화</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 10px;">
+              <strong>Neo4j 중간 집계 결과(Table):</strong> 당시 DB에 입력된 <code>재데뷔하였다</code>/<code>출연하였다</code> 기준 <strong>예능(5명)</strong>, <strong>그룹 재데뷔(5명)</strong>, <strong>활동 정보 없음(3명: 강혜원·김민주·조유리)</strong>, <strong>라디오(2명)</strong>, <strong>화보(2명)</strong>로 집계되었습니다. 이후 전체 데이터 보완을 통해 12인 모두의 소속사·재데뷔·활동 경로를 구축했습니다.
+            </p>
+            <div class="data-table-wrap">
+              <table class="editorial-table" style="font-size:0.8rem;">
+                <thead>
+                  <tr><th>해체 후 진로 유형</th><th>멤버 (최종 DB 기준)</th><th>연결 소속사 / 그룹</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>그룹 재데뷔 (5명)</strong></td><td>안유진·장원영 / 사쿠라·김채원 / 혼다 히토미</td><td>스타쉽(IVE) · 쏘스뮤직(LE SSERAFIM) · iNCODE(SAY MY NAME)</td></tr>
+                  <tr><td><strong>솔로 가수 (4명)</strong></td><td>권은비 · 최예나 · 이채연 · 조유리</td><td>알비더블유 · 위에화 · WM · 웨이크원</td></tr>
+                  <tr><td><strong>배우 전환 (3명)</strong></td><td>강혜원 · 김민주 · 야부키 나코</td><td>Peace · 매니지먼트 숲 · TWIN PLANET</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q1" style="padding:7px 14px; font-size:0.82rem;">Data Explorer에서 Q1 그래프 탐색 →</button>
+            </div>
+          </div>
+
+          <div class="analysis-subcard">
+            <h4>주요 해석 (Interpretation) &amp; 한계 (Limitations)</h4>
+            <p style="font-size:0.88rem; margin:0 0 10px;">
+              <strong>해석:</strong> 아이즈원 해체 이후 12명의 멤버는 단일 경로가 아닌 <strong>아이돌 그룹 재데뷔(5인)·솔로 가수(4인)·배우(3인)</strong>로 뚜렷하게 분화되었으며, 동시에 다수 멤버가 예능·라디오·화보 출연을 병행하고 있음이 확인되었습니다. 또한 권은비(울림→알비더블유), 김채원(울림→쏘스뮤직), 사쿠라(A.M.→쏘스뮤직), 강혜원(8D→Peace)처럼 소속사 이적 흐름도 그래프상에서 추적되었습니다.
+            </p>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+              <strong>한계:</strong> 초기 질의 시점(중간 입력 단계)에는 배우/솔로 전향 멤버 일부가 <code>재데뷔하였다</code>·<code>출연하였다</code> 관계에 미반영되어 '활동 정보 없음'으로 집계되는 공백이 나타났으며, 배우 활동 세부 작품 노드까지는 모델에 포함되지 않았습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5-2 RQ2 -->
+      <article id="rq2-analysis" class="rq-analysis-block">
+        <div class="section-eyebrow">5-2 · RQ2 Analysis (Question Revised)</div>
+        <h3 style="margin:2px 0 6px; font-size:1.25rem;">RQ2. 해체 이후 공동 활동과 접점 탐색</h3>
+
+        <div class="question-compare-grid">
+          <div class="q-box">
+            <span class="scope-badge scope-out" style="margin-bottom:6px;">Original Question (초기 질문)</span>
+            <p style="margin:0; font-size:0.9rem;">"멤버들의 해체 이후 활동에서 소속사·그룹·방송·음악 활동을 매개로 협업이 어떻게 진행되었는가?"</p>
+          </div>
+          <div class="q-box is-revised">
+            <span class="scope-badge scope-in" style="margin-bottom:6px;">Revised Question (수정 질문)</span>
+            <p style="margin:0; font-size:0.9rem;"><strong>"멤버들 간 해체 이후 어떤 활동에서 접점이 나타나는가? (방송, 화보, 예능 등)"</strong></p>
+          </div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 10px;">
+          <strong>질문 수정 이유:</strong> 초기 질문의 쿼리(<code>Query 2-1 동일 소속사</code>, <code>Query 2-2 동일 그룹 재데뷔</code>)만으로는 해체 이후 방송·라디오·화보 등을 통해 멤버들이 만나는 관계를 파악하기 어려웠습니다. 이에 방송·예능·화보 중심의 공존 접점을 직접 탐색하도록 질문을 재구성했습니다.
+        </p>
+
+        <div class="cypher-card">
+          <div class="cypher-header">
+            <span>실제 실행 Cypher 질의 — 공동 활동 네트워크 &amp; 전체 해체 후 활동 시각화 (기획서 Q2 스크린샷 원문)</span>
+            <button type="button" class="copy-cypher-btn" data-copy-target="cypher-q2">코드 복사</button>
+          </div>
+          <pre id="cypher-q2">// [질의 2-A] 2명 이상이 함께 출연한 공동 활동 네트워크
+MATCH (p1:인물)-[r1:출연하였다]->(a:해체후활동)&lt;-[r2:출연하였다]-(p2:인물)
+WHERE p1.id &lt; p2.id
+RETURN p1, r1, a, r2, p2;
+
+// [질의 2-B] 해체 이후 활동 전체 네트워크 (개별·공동 포함)
+MATCH (p:인물)-[r:출연하였다]->(a:해체후활동)
+RETURN p, r, a;</pre>
+        </div>
+
+        <div class="analysis-split">
+          <div class="analysis-subcard">
+            <h4>다중 멤버 연결 구조 (Bipartite Co-appearance)</h4>
+            <svg viewBox="0 0 420 205" width="100%" role="img" aria-label="해체 후 공동 출연 구조 시각화">
+              <g stroke="#2E8B8B" stroke-width="1.6" opacity="0.75">
+                <line x1="78" y1="45" x2="210" y2="38" />
+                <line x1="78" y1="95" x2="210" y2="38" />
+                <line x1="78" y1="45" x2="210" y2="95" />
+                <line x1="78" y1="95" x2="210" y2="95" />
+                <line x1="342" y1="45" x2="210" y2="154" />
+                <line x1="342" y1="98" x2="210" y2="154" />
+                <line x1="342" y1="152" x2="210" y2="154" />
+              </g>
+              <g font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="14" y="29" width="96" height="30" rx="15" fill="#D64078" /><text x="62" y="48" fill="#FFF">최예나</text>
+                <rect x="14" y="80" width="96" height="30" rx="15" fill="#D64078" /><text x="62" y="99" fill="#FFF">이채연</text>
+                <rect x="148" y="21" width="124" height="32" rx="10" fill="#2E8B8B" /><text x="210" y="41" fill="#FFF">문명특급 (예능)</text>
+                <rect x="138" y="79" width="144" height="32" rx="10" fill="#2E8B8B" /><text x="210" y="99" fill="#FFF">전효성의 꿈꾸는 라디오</text>
+
+                <rect x="300" y="29" width="110" height="30" rx="15" fill="#D64078" /><text x="355" y="48" fill="#FFF">미야와키 사쿠라</text>
+                <rect x="300" y="83" width="110" height="30" rx="15" fill="#D64078" /><text x="355" y="102" fill="#FFF">야부키 나코</text>
+                <rect x="300" y="137" width="110" height="30" rx="15" fill="#D64078" /><text x="355" y="156" fill="#FFF">혼다 히토미</text>
+                <rect x="140" y="138" width="140" height="32" rx="10" fill="#2E8B8B" /><text x="210" y="158" fill="#FFF">クイズTHE違和感</text>
+              </g>
+            </svg>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q2" style="padding:7px 14px; font-size:0.82rem;">Data Explorer에서 Q2 그래프 탐색 →</button>
+            </div>
+          </div>
+
+          <div class="analysis-subcard">
+            <h4>주요 해석 &amp; 방법론적 유의점</h4>
+            <p style="font-size:0.88rem; margin:0 0 10px;">
+              <strong>해석:</strong> 그룹 활동 종료가 멤버 간 연결의 완전한 단절을 의미하지 않음을 확인했습니다. <strong>최예나·이채연</strong>은 '문명특급'과 '전효성의 꿈꾸는 라디오' 등에서 반복적으로 함께 출연했고, <strong>미야와키 사쿠라·야부키 나코·혼다 히토미</strong>는 'クイズTHE違和感', 사쿠라·나코는 'ロクいち！福岡' 등 다수의 일본 방송 프로그램에서 접점을 형성했습니다.
+            </p>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+              <strong>해석의 한계 (과장 경계):</strong> 동일한 방송·화보·광고 모델 노드에 함께 연결되었다는 사실은 <strong>공식 콘텐츠 상의 공존(접점)</strong>을 보여줄 뿐, 멤버 간의 사적 친분이나 직접적인 공동 제작·협업의 깊이를 증명하는 것은 아닙니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5-3 RQ3 -->
+      <article id="rq3-analysis" class="rq-analysis-block">
+        <div class="section-eyebrow">5-3 · RQ3 Analysis (Question Revised)</div>
+        <h3 style="margin:2px 0 6px; font-size:1.25rem;">RQ3. 프로듀스48 유닛 조합 관계</h3>
+
+        <div class="question-compare-grid">
+          <div class="q-box">
+            <span class="scope-badge scope-out" style="margin-bottom:6px;">Original Question (초기 질문)</span>
+            <p style="margin:0; font-size:0.9rem;">"프로듀스48 방영 당시 유닛 조합에 반복되는 패턴이 있는가?"</p>
+          </div>
+          <div class="q-box is-revised">
+            <span class="scope-badge scope-in" style="margin-bottom:6px;">Revised Question (수정 질문)</span>
+            <p style="margin:0; font-size:0.9rem;"><strong>"어떤 멤버들이 같은 유닛에 참여했는가?"</strong></p>
+          </div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 10px;">
+          <strong>질문 수정 이유:</strong> 12명의 최종 데뷔 멤버 데이터만으로는 수많은 탈락 연습생이 포함된 경연 전체에서 반복되는 '조합 패턴'을 도출하기에 표본이 적합하지 않았습니다. 따라서 멤버 간 겹치는 공동 유닛 참여 여부를 확인하는 질문으로 수정했습니다.
+        </p>
+
+        <div class="cypher-card">
+          <div class="cypher-header">
+            <span>실제 실행 Cypher 질의 — 유닛별 참여 연습생 집계 및 그래프 시각화 (기획서 Q3 스크린샷 원문)</span>
+            <button type="button" class="copy-cypher-btn" data-copy-target="cypher-q3">코드 복사</button>
+          </div>
+          <pre id="cypher-q3">// [질의 3-A] 유닛별 참여 멤버 집계
+MATCH (p:인물)-[r:참여하였다]->(u:유닛)
+RETURN u.name AS 유닛명,
+  collect(p.name) AS 참여연습생,
+  count(p) AS 인원수
+ORDER BY 인원수 DESC;
+
+// [질의 3-B] 유닛별 연결 그래프 시각화
+MATCH (p:인물)-[r:참여하였다]->(u:유닛)
+RETURN p, r, u;</pre>
+        </div>
+
+        <div class="analysis-split">
+          <div class="analysis-subcard">
+            <h4>주요 유닛 클러스터 시각화 (1차 경연 중심)</h4>
+            <svg viewBox="0 0 420 205" width="100%" role="img" aria-label="너무너무너무 1조 2조 유닛 시각화">
+              <g stroke="#D9822B" stroke-width="1.6" opacity="0.75">
+                <line x1="108" y1="68" x2="36" y2="28" /><line x1="108" y1="68" x2="180" y2="28" />
+                <line x1="108" y1="68" x2="36" y2="112" /><line x1="108" y1="68" x2="180" y2="112" />
+                <line x1="312" y1="68" x2="240" y2="28" /><line x1="312" y1="68" x2="384" y2="28" />
+                <line x1="312" y1="68" x2="240" y2="112" /><line x1="312" y1="68" x2="384" y2="112" />
+              </g>
+              <g font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+                <circle cx="108" cy="68" r="28" fill="#D9822B" /><text x="108" y="65" fill="#FFF">너무너무너무</text><text x="108" y="78" fill="#FFF">1조 (4명)</text>
+                <rect x="8" y="14" width="60" height="24" rx="12" fill="#D64078" /><text x="38" y="30" fill="#FFF">안유진</text>
+                <rect x="148" y="14" width="66" height="24" rx="12" fill="#D64078" /><text x="181" y="30" fill="#FFF">혼다 히토미</text>
+                <rect x="8" y="100" width="60" height="24" rx="12" fill="#D64078" /><text x="38" y="116" fill="#FFF">장원영</text>
+                <rect x="148" y="100" width="66" height="24" rx="12" fill="#D64078" /><text x="181" y="116" fill="#FFF">최예나</text>
+
+                <circle cx="312" cy="68" r="28" fill="#D9822B" /><text x="312" y="65" fill="#FFF">너무너무너무</text><text x="312" y="78" fill="#FFF">2조 (4명)</text>
+                <rect x="218" y="14" width="64" height="24" rx="12" fill="#D64078" /><text x="250" y="30" fill="#FFF">사쿠라</text>
+                <rect x="348" y="14" width="64" height="24" rx="12" fill="#D64078" /><text x="380" y="30" fill="#FFF">이채연</text>
+                <rect x="218" y="100" width="64" height="24" rx="12" fill="#D64078" /><text x="250" y="116" fill="#FFF">김민주</text>
+                <rect x="348" y="100" width="64" height="24" rx="12" fill="#D64078" /><text x="380" y="116" fill="#FFF">권은비</text>
+
+                <rect x="14" y="152" width="392" height="40" rx="10" fill="#FFF0F6" stroke="#F7B8D2" />
+                <text x="210" y="170" fill="#B53D70" font-size="10">1차 경연 단독 참여(나머지 4인): 귀를 기울이면 2조(야부키 나코) · 우아하게 1조(김채원)</text>
+                <text x="210" y="184" fill="#B53D70" font-size="10">붐바야 2조(강혜원) · 단발머리 1조(조유리) — 1차에서 다른 최종 멤버와 겹치지 않음</text>
+              </g>
+            </svg>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q3" style="padding:7px 14px; font-size:0.82rem;">Data Explorer에서 Q3 그래프 탐색 →</button>
+            </div>
+          </div>
+
+          <div class="analysis-subcard">
+            <h4>주요 해석 (Interpretation) &amp; 한계 (Limitations)</h4>
+            <p style="font-size:0.88rem; margin:0 0 10px;">
+              <strong>해석:</strong> 1차 경연에서는 <strong>'너무너무너무 1조'(안유진·혼다 히토미·장원영·최예나)</strong>와 <strong>'너무너무너무 2조'(미야와키 사쿠라·이채연·김민주·권은비)</strong>에 각각 4명의 최종 데뷔 멤버가 집중되어 있었으며, 나머지 4명은 서로 다른 유닛에 1명씩 분산되었습니다. 이후 2·3차와 파이널('반해버리잖아?' 5인, '앞으로 잘 부탁해' 7인)을 거치며 새로운 조합으로 재편되었습니다.
+            </p>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+              <strong>한계:</strong> 12명만 노드로 포함했기 때문에 유닛 단독 표기 인원이 실제 경연 팀원 수(6인 내외)가 아니라 '최종 데뷔자 수'만 반영하며, 경연 시기 이후 소속사·해체 후 활동과의 교차 패턴까지 확장하지는 못했습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SECTION 5.5: RESEARCH FINDINGS ==================== -->
+    <section id="sec-findings" class="editorial-frame reveal" aria-labelledby="findingsTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">RESEARCH FINDINGS</div>
+          <h2 id="findingsTitle" class="section-title">우리가 구축한 DB는 처음 세운 연구 질문에 답할 수 있는가?</h2>
+          <p class="section-desc">
+            아이즈원 멤버들의 활동 네트워크를 지식그래프로 구축하고, 실제 Cypher 질의와 시각화 결과를 통해 연구 질문의 분석 가능성을 검토했습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- PART 1: 연구 질문별 분석 결과 (RQ1~RQ3) -->
+      <div>
+        <h3 class="sub-block-title"><span class="sub-num">01</span> 연구 질문별 분석 결과 (RQ1~RQ3)</h3>
+        <div class="findings-stack">
+
+          <!-- RQ1 Card -->
+          <article class="findings-rq-card" id="finding-rq1">
+            <div class="findings-rq-head">
+              <div>
+                <div class="section-eyebrow">RQ1 · 해체 이후 활동 경로의 분화</div>
+                <h4 style="margin:2px 0 0; font-size:1.15rem;">아이즈원 해체 이후 활동 경로의 분화</h4>
+              </div>
+              <span class="findings-status-badge is-good">비교적 효과적으로 답변 가능</span>
+            </div>
+
+            <div class="findings-question-quote">
+              "아이즈원 해체 이후 멤버들은 솔로, 그룹 재데뷔, 배우, 예능 등 어떤 활동 경로로 분화되었는가?"
+            </div>
+
+            <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+              인물 노드를 중심으로 소속사(<code>연예기획사</code>), 아이돌 그룹(<code>아이돌그룹</code>), 해체 후 활동(<code>해체 후 활동</code>) 노드를 연결함으로써 12명 멤버 각각의 진로 분화와 소속사 이동 경로를 직접 추적할 수 있었습니다. 특히 동일한 재데뷔 그룹 노드가 여러 멤버를 다시 묶어 주는 구조적 허브 역할을 수행합니다.
+            </p>
+
+            <div class="rq1-tracks-grid">
+              <!-- Track 1: Group Re-debut -->
+              <div class="rq1-track-card">
+                <div class="track-eyebrow">① GROUP RE-DEBUT (그룹 재데뷔 · 5명)</div>
+                <div class="path-flow-row">
+                  <button type="button" class="node-pill-btn" data-explorer-member="장원영">장원영</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="안유진">안유진</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-agency" data-explorer-node="스타쉽엔터테인먼트" data-explorer-preset="Q1">스타쉽엔터테인먼트</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-group" data-explorer-node="아이브" data-explorer-preset="Q1">아이브 (IVE)</button>
+                </div>
+                <div class="path-flow-row">
+                  <button type="button" class="node-pill-btn" data-explorer-member="미야와키 사쿠라">미야와키 사쿠라</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="김채원">김채원</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-agency" data-explorer-node="쏘스뮤직(하이브)" data-explorer-preset="Q1">쏘스뮤직(하이브)</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-group" data-explorer-node="르세라핌" data-explorer-preset="Q1">르세라핌 (LE SSERAFIM)</button>
+                </div>
+                <div class="path-flow-row">
+                  <button type="button" class="node-pill-btn" data-explorer-member="혼다 히토미">혼다 히토미</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-agency" data-explorer-node="iNCODE" data-explorer-preset="Q1">iNCODE</button>
+                  <span class="flow-arrow-sep">→</span>
+                  <button type="button" class="node-pill-btn is-group" data-explorer-node="세이마이네임" data-explorer-preset="Q1">세이마이네임 (SAY MY NAME)</button>
+                </div>
+                <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">
+                  노드를 클릭하면 Data Explorer에서 해당 인물·소속사·재데뷔 그룹 연결망을 바로 확인할 수 있습니다.
+                </p>
+              </div>
+
+              <!-- Track 2: Solo Career -->
+              <div class="rq1-track-card">
+                <div class="track-eyebrow">② SOLO CAREER (솔로 가수 · 4명)</div>
+                <div class="member-tag-list">
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="권은비">권은비</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">알비더블유 (전 울림)</span>
+                  </div>
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="조유리">조유리</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">웨이크원</span>
+                  </div>
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="최예나">최예나</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">위에화 엔터테인먼트</span>
+                  </div>
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="이채연">이채연</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">WM 엔터테인먼트</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Track 3: Acting -->
+              <div class="rq1-track-card">
+                <div class="track-eyebrow">③ ACTING (배우 활동 · 3명)</div>
+                <div class="member-tag-list">
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="강혜원">강혜원</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Peace (전 8D)</span>
+                  </div>
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="김민주">김민주</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">매니지먼트 숲</span>
+                  </div>
+                  <div class="member-tag-row">
+                    <button type="button" class="node-pill-btn" data-explorer-member="야부키 나코">야부키 나코</button>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">TWIN PLANET (HKT48→배우)</span>
+                  </div>
+                </div>
+                <p style="margin:auto 0 0; font-size:0.79rem; color:var(--text-muted);">
+                  ※ 배우 개별 작품 노드까지는 스키마에 포함하지 않고 진로 속성 및 공동 미디어 활동 중심으로 구축했습니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="findings-action-bar">
+              <span style="font-size:0.86rem; color:var(--text-main);">
+                <strong>핵심 해석:</strong> 해체 이후 멤버들은 단일 경로가 아닌 그룹 재데뷔·솔로·배우로 분화되었으며, 공통 그룹 노드를 매개로 멤버 간 재연결 경로도 확인됩니다.
+              </span>
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q1" style="padding:7px 14px; font-size:0.82rem;">그래프에서 확인하기 →</button>
+            </div>
+          </article>
+
+          <!-- RQ2 Card -->
+          <article class="findings-rq-card" id="finding-rq2">
+            <div class="findings-rq-head">
+              <div>
+                <div class="section-eyebrow">RQ2 · 해체 이후 활동 접점 탐색</div>
+                <h4 style="margin:2px 0 0; font-size:1.15rem;">해체 이후 멤버 간 공동 활동과 미디어 접점</h4>
+              </div>
+              <span class="findings-status-badge is-revised">연구 질문 수정 후 부분 답변</span>
+            </div>
+
+            <div class="question-compare-grid" style="margin:0;">
+              <div class="q-box">
+                <span class="scope-badge scope-out" style="margin-bottom:6px;">초기 연구 질문</span>
+                <p style="margin:0; font-size:0.88rem;">"멤버들의 해체 이후 활동에서 소속사·그룹·방송·음악 활동을 매개로 협업이 어떻게 진행되었는가?"</p>
+              </div>
+              <div class="q-box is-revised">
+                <span class="scope-badge scope-in" style="margin-bottom:6px;">수정된 연구 질문</span>
+                <p style="margin:0; font-size:0.88rem;"><strong>"멤버들 간 해체 이후 어떤 활동에서 접점이 나타나는가? (방송, 화보, 예능 등)"</strong></p>
+              </div>
+            </div>
+
+            <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+              초기 질문의 '협업이 어떻게 진행되었는가'라는 과정·강도는 그래프 데이터만으로 직접 측정하기 어려웠습니다. 대신 DB에 수록된 공식 방송·예능·라디오·화보·모델 노드를 통해 멤버들이 <strong>어떤 프로그램에서 다시 만나는지(공동 출연 접점)</strong>를 확인했습니다. 아래 활동 노드를 클릭해 연결된 멤버를 확인해 보세요.
+            </p>
+
+            <div class="rq2-interactive-grid">
+              <div class="rq2-diagram-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong style="font-size:0.9rem; color:var(--pink-deep);">주요 공동 출연 프로그램 노드 (클릭하여 상세 보기)</strong>
+                  <span style="font-size:0.78rem; color:var(--text-muted);">인물 ↔ 해체 후 활동 (2021년 대표 검증 사례)</span>
+                </div>
+
+                <div class="rq2-cluster-list" id="rq2ProgramList">
+                  <div class="rq2-program-card is-selected" data-rq2-program="문명특급">
+                    <button type="button" class="rq2-prog-btn" data-rq2-select="문명특급">
+                      문명특급 <span style="font-weight:400; font-size:0.76rem; opacity:0.9;">· 예능 (2021)</span>
+                    </button>
+                    <div class="rq2-member-chips">
+                      <span class="flow-arrow-sep">↔</span>
+                      <button type="button" class="node-pill-btn" data-explorer-member="최예나">최예나</button>
+                      <button type="button" class="node-pill-btn" data-explorer-member="이채연">이채연</button>
+                    </div>
+                  </div>
+
+                  <div class="rq2-program-card" data-rq2-program="전효성의 꿈꾸는 라디오">
+                    <button type="button" class="rq2-prog-btn" data-rq2-select="전효성의 꿈꾸는 라디오">
+                      전효성의 꿈꾸는 라디오 <span style="font-weight:400; font-size:0.76rem; opacity:0.9;">· 라디오 (2021)</span>
+                    </button>
+                    <div class="rq2-member-chips">
+                      <span class="flow-arrow-sep">↔</span>
+                      <button type="button" class="node-pill-btn" data-explorer-member="최예나">최예나</button>
+                      <button type="button" class="node-pill-btn" data-explorer-member="이채연">이채연</button>
+                    </div>
+                  </div>
+
+                  <div class="rq2-program-card" data-rq2-program="クイズTHE違和感">
+                    <button type="button" class="rq2-prog-btn" data-rq2-select="クイズTHE違和感">
+                      クイズTHE違和感 <span style="font-weight:400; font-size:0.76rem; opacity:0.9;">· 예능 (2021)</span>
+                    </button>
+                    <div class="rq2-member-chips">
+                      <span class="flow-arrow-sep">↔</span>
+                      <button type="button" class="node-pill-btn" data-explorer-member="미야와키 사쿠라">미야와키 사쿠라</button>
+                      <button type="button" class="node-pill-btn" data-explorer-member="야부키 나코">야부키 나코</button>
+                      <button type="button" class="node-pill-btn" data-explorer-member="혼다 히토미">혼다 히토미</button>
+                    </div>
+                  </div>
+
+                  <div class="rq2-program-card" data-rq2-program="ロクいち！福岡">
+                    <button type="button" class="rq2-prog-btn" data-rq2-select="ロクいち！福岡">
+                      ロクいち！福岡 <span style="font-weight:400; font-size:0.76rem; opacity:0.9;">· 예능 (2021)</span>
+                    </button>
+                    <div class="rq2-member-chips">
+                      <span class="flow-arrow-sep">↔</span>
+                      <button type="button" class="node-pill-btn" data-explorer-member="미야와키 사쿠라">미야와키 사쿠라</button>
+                      <button type="button" class="node-pill-btn" data-explorer-member="야부키 나코">야부키 나코</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rq2-detail-panel" id="rq2DetailPanel" aria-live="polite"></div>
+            </div>
+
+            <div class="findings-action-bar">
+              <span style="font-size:0.85rem; color:var(--text-muted);">
+                <strong>해석 유의점:</strong> 동일 프로그램 노드에 연결된 결과는 <strong>공식 미디어 상의 공동 출연 접점</strong>을 뜻하며, 사적 교류나 창작적 협업의 깊이를 직접 증명하지는 않습니다.
+              </span>
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q2" style="padding:7px 14px; font-size:0.82rem;">그래프에서 확인하기 →</button>
+            </div>
+          </article>
+
+          <!-- RQ3 Card -->
+          <article class="findings-rq-card" id="finding-rq3">
+            <div class="findings-rq-head">
+              <div>
+                <div class="section-eyebrow">RQ3 · 프로듀스48 유닛 공동 참여</div>
+                <h4 style="margin:2px 0 0; font-size:1.15rem;">프로듀스48 당시 유닛 공동 참여 관계</h4>
+              </div>
+              <span class="findings-status-badge is-revised">연구 질문 수정 후 기본 관계 확인</span>
+            </div>
+
+            <div class="question-compare-grid" style="margin:0;">
+              <div class="q-box">
+                <span class="scope-badge scope-out" style="margin-bottom:6px;">초기 연구 질문</span>
+                <p style="margin:0; font-size:0.88rem;">"프로듀스48 방영 당시 유닛 조합에 반복되는 패턴이 있는가?"</p>
+              </div>
+              <div class="q-box is-revised">
+                <span class="scope-badge scope-in" style="margin-bottom:6px;">수정된 연구 질문</span>
+                <p style="margin:0; font-size:0.88rem;"><strong>"어떤 멤버들이 같은 유닛에 참여했는가?"</strong></p>
+              </div>
+            </div>
+
+            <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+              우리 DB에는 탈락 연습생을 제외한 최종 데뷔 멤버 12명만 인물 노드로 포함되어 있어, 경연 전체에서 반복되는 조합 규칙이나 통계적 패턴을 결론짓기 어렵습니다. 대신 각 유닛을 중심 노드로 두고 참여한 멤버를 나란히 비교함으로써 <strong>같은 유닛 내 공동 참여 구조</strong>를 명확히 파악할 수 있습니다.
+            </p>
+
+            <div class="rq3-units-grid">
+              <!-- Unit 1 -->
+              <div class="rq3-unit-card">
+                <span class="count-chip">1차 경연곡</span>
+                <svg viewBox="0 0 180 118" width="100%" role="img" aria-label="너무너무너무 1조 허브 다이어그램">
+                  <g stroke="#D9822B" stroke-width="1.5" opacity="0.7">
+                    <line x1="90" y1="59" x2="36" y2="24" />
+                    <line x1="90" y1="59" x2="144" y2="24" />
+                    <line x1="90" y1="59" x2="36" y2="94" />
+                    <line x1="90" y1="59" x2="144" y2="94" />
+                  </g>
+                  <circle cx="90" cy="59" r="22" fill="#D9822B" />
+                  <text x="90" y="57" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">너무너무너무</text>
+                  <text x="90" y="68" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">1조</text>
+                  <g font-size="8.5" font-weight="700" text-anchor="middle" fill="#FFF">
+                    <rect x="8" y="10" width="56" height="20" rx="10" fill="#D64078" /><text x="36" y="23">안유진</text>
+                    <rect x="110" y="10" width="66" height="20" rx="10" fill="#D64078" /><text x="143" y="23">혼다 히토미</text>
+                    <rect x="8" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="36" y="99">장원영</text>
+                    <rect x="116" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="144" y="99">최예나</text>
+                  </g>
+                </svg>
+                <button type="button" class="rq3-hub-badge" data-explorer-node="너무너무너무 1조" data-explorer-preset="Q3">너무너무너무 1조</button>
+                <div class="rq3-spoke-members">
+                  <button type="button" class="node-pill-btn" data-explorer-member="안유진">안유진</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="혼다 히토미">혼다 히토미</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="장원영">장원영</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="최예나">최예나</button>
+                </div>
+              </div>
+
+              <!-- Unit 2 -->
+              <div class="rq3-unit-card">
+                <span class="count-chip">1차 경연곡</span>
+                <svg viewBox="0 0 180 118" width="100%" role="img" aria-label="너무너무너무 2조 허브 다이어그램">
+                  <g stroke="#D9822B" stroke-width="1.5" opacity="0.7">
+                    <line x1="90" y1="59" x2="38" y2="24" />
+                    <line x1="90" y1="59" x2="144" y2="24" />
+                    <line x1="90" y1="59" x2="36" y2="94" />
+                    <line x1="90" y1="59" x2="144" y2="94" />
+                  </g>
+                  <circle cx="90" cy="59" r="22" fill="#D9822B" />
+                  <text x="90" y="57" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">너무너무너무</text>
+                  <text x="90" y="68" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">2조</text>
+                  <g font-size="8.3" font-weight="700" text-anchor="middle" fill="#FFF">
+                    <rect x="4" y="10" width="72" height="20" rx="10" fill="#D64078" /><text x="40" y="23">사쿠라</text>
+                    <rect x="116" y="10" width="56" height="20" rx="10" fill="#D64078" /><text x="144" y="23">이채연</text>
+                    <rect x="8" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="36" y="99">김민주</text>
+                    <rect x="116" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="144" y="99">권은비</text>
+                  </g>
+                </svg>
+                <button type="button" class="rq3-hub-badge" data-explorer-node="너무너무너무 2조" data-explorer-preset="Q3">너무너무너무 2조</button>
+                <div class="rq3-spoke-members">
+                  <button type="button" class="node-pill-btn" data-explorer-member="미야와키 사쿠라">미야와키 사쿠라</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="이채연">이채연</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="김민주">김민주</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="권은비">권은비</button>
+                </div>
+              </div>
+
+              <!-- Unit 3 -->
+              <div class="rq3-unit-card">
+                <span class="count-chip">2차 경연곡</span>
+                <svg viewBox="0 0 180 118" width="100%" role="img" aria-label="다시 만난 세계 허브 다이어그램">
+                  <g stroke="#D9822B" stroke-width="1.5" opacity="0.7">
+                    <line x1="90" y1="59" x2="38" y2="59" />
+                    <line x1="90" y1="59" x2="142" y2="59" />
+                  </g>
+                  <circle cx="90" cy="59" r="23" fill="#D9822B" />
+                  <text x="90" y="57" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">다시 만난</text>
+                  <text x="90" y="68" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF">세계</text>
+                  <g font-size="8.5" font-weight="700" text-anchor="middle" fill="#FFF">
+                    <rect x="4" y="49" width="60" height="20" rx="10" fill="#D64078" /><text x="34" y="62">야부키 나코</text>
+                    <rect x="118" y="49" width="56" height="20" rx="10" fill="#D64078" /><text x="146" y="62">김채원</text>
+                  </g>
+                </svg>
+                <button type="button" class="rq3-hub-badge" data-explorer-node="다시 만난 세계" data-explorer-preset="Q3">다시 만난 세계</button>
+                <div class="rq3-spoke-members">
+                  <button type="button" class="node-pill-btn" data-explorer-member="야부키 나코">야부키 나코</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="김채원">김채원</button>
+                </div>
+              </div>
+
+              <!-- Unit 4 -->
+              <div class="rq3-unit-card">
+                <span class="count-chip">2차 경연곡</span>
+                <svg viewBox="0 0 180 118" width="100%" role="img" aria-label="Sorry Not Sorry 허브 다이어그램">
+                  <g stroke="#D9822B" stroke-width="1.5" opacity="0.7">
+                    <line x1="90" y1="59" x2="36" y2="24" />
+                    <line x1="90" y1="59" x2="144" y2="24" />
+                    <line x1="90" y1="59" x2="36" y2="94" />
+                    <line x1="90" y1="59" x2="144" y2="94" />
+                  </g>
+                  <circle cx="90" cy="59" r="23" fill="#D9822B" />
+                  <text x="90" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF">Sorry Not</text>
+                  <text x="90" y="68" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF">Sorry</text>
+                  <g font-size="8.5" font-weight="700" text-anchor="middle" fill="#FFF">
+                    <rect x="8" y="10" width="56" height="20" rx="10" fill="#D64078" /><text x="36" y="23">권은비</text>
+                    <rect x="116" y="10" width="56" height="20" rx="10" fill="#D64078" /><text x="144" y="23">안유진</text>
+                    <rect x="8" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="36" y="99">최예나</text>
+                    <rect x="116" y="86" width="56" height="20" rx="10" fill="#D64078" /><text x="144" y="99">이채연</text>
+                  </g>
+                </svg>
+                <button type="button" class="rq3-hub-badge" data-explorer-node="Sorry Not Sorry" data-explorer-preset="Q3">Sorry Not Sorry</button>
+                <div class="rq3-spoke-members">
+                  <button type="button" class="node-pill-btn" data-explorer-member="권은비">권은비</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="안유진">안유진</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="최예나">최예나</button>
+                  <button type="button" class="node-pill-btn" data-explorer-member="이채연">이채연</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="findings-action-bar">
+              <span style="font-size:0.85rem; color:var(--text-muted);">
+                <strong>해석 유의점:</strong> 유닛 참여 결과만으로 경연 전체의 반복 규칙을 단정할 수 없으며, 12명 멤버 간의 공동 참여 현황을 확인하는 수준으로 해석해야 합니다.
+              </span>
+              <button type="button" class="btn-secondary jump-preset-btn" data-jump-preset="Q3" style="padding:7px 14px; font-size:0.82rem;">그래프에서 확인하기 →</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- PART 2: FROM QUESTION TO EVIDENCE -->
+      <div class="sub-block">
+        <div class="section-eyebrow">FROM QUESTION TO EVIDENCE</div>
+        <h3 class="sub-block-title"><span class="sub-num">02</span> 초기 연구 질문과 수정된 연구 질문 비교</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+          실제 데이터베이스 구축과 Cypher 질의 실행 과정에서, 추상적이거나 측정 범위를 벗어난 초기 질문을 DB가 검증할 수 있는 구체적 질문으로 조정했습니다.
+        </p>
+
+        <div class="q-evolution-list">
+          <div class="q-evolution-row">
+            <div class="q-evo-cell">
+              <span class="scope-badge scope-in" style="margin-bottom:4px;">RQ1 · 초기 질문</span>
+              <div>"해체 이후 멤버들은 솔로, 그룹 재데뷔, 배우 등 어떤 활동 경로로 분화되었는가?"</div>
+            </div>
+            <div class="q-evo-arrow" aria-hidden="true">→</div>
+            <div class="q-evo-cell is-highlight">
+              <span class="scope-badge scope-in" style="margin-bottom:4px;">유지 (초기 질문 그대로 검증)</span>
+              <div><strong>동일 질문 유지</strong> — 멤버·소속사·재데뷔 그룹 경로를 직접 조회 가능</div>
+            </div>
+            <div class="q-evo-cell">
+              <strong style="color:var(--pink-deep); display:block; margin-bottom:3px;">데이터 범위 부합</strong>
+              구축된 6개 클래스 및 소속·재데뷔 관계가 질문의 요구 구조와 정확히 일치했습니다.
+            </div>
+          </div>
+
+          <div class="q-evolution-row">
+            <div class="q-evo-cell">
+              <span class="scope-badge scope-out" style="margin-bottom:4px;">RQ2 · 초기 질문</span>
+              <div>"소속사·그룹·방송·음악 활동을 매개로 협업이 어떻게 진행되었는가?"</div>
+            </div>
+            <div class="q-evo-arrow" aria-hidden="true">→</div>
+            <div class="q-evo-cell is-highlight">
+              <span class="scope-badge scope-in" style="margin-bottom:4px;">수정된 연구 질문</span>
+              <div><strong>"멤버들 간 해체 이후 어떤 활동에서 접점이 나타나는가? (방송, 화보, 예능 등)"</strong></div>
+            </div>
+            <div class="q-evo-cell">
+              <strong style="color:var(--pink-deep); display:block; margin-bottom:3px;">수정 이유</strong>
+              '협업 진행 방식'은 질적 맥락이 필요하므로, DB가 포착하는 공식 미디어 공동 출연 접점으로 재정의했습니다.
+            </div>
+          </div>
+
+          <div class="q-evolution-row">
+            <div class="q-evo-cell">
+              <span class="scope-badge scope-out" style="margin-bottom:4px;">RQ3 · 초기 질문</span>
+              <div>"프로듀스48 방영 당시 유닛 조합에 반복되는 패턴이 있는가?"</div>
+            </div>
+            <div class="q-evo-arrow" aria-hidden="true">→</div>
+            <div class="q-evo-cell is-highlight">
+              <span class="scope-badge scope-in" style="margin-bottom:4px;">수정된 연구 질문</span>
+              <div><strong>"어떤 멤버들이 같은 유닛에 참여했는가?"</strong></div>
+            </div>
+            <div class="q-evo-cell">
+              <strong style="color:var(--pink-deep); display:block; margin-bottom:3px;">수정 이유</strong>
+              최종 데뷔 12인 표본만으로는 경연 전체의 반복 패턴을 일반화할 수 없어 공동 참여 현황으로 범위를 맞추었습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 3: DATA VALIDATION & LIMITATIONS -->
+      <div class="sub-block">
+        <div class="section-eyebrow">DATA VALIDATION &amp; LIMITATIONS</div>
+        <h3 class="sub-block-title"><span class="sub-num">03</span> 데이터 구축 및 검증 과정에서 발견한 문제</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+          그래프 검증 과정에서는 <strong>실제 원천 데이터 입력 오류(사례 1)</strong>와 <strong>Cypher 질의 조건 설정에 따른 출력 범위 차이(사례 2)</strong>를 명확히 구분해 진단했습니다.
+        </p>
+
+        <div class="validation-cases-grid">
+          <!-- Case 1: ID Input Error -->
+          <article class="validation-case-card">
+            <div>
+              <span class="findings-status-badge">사례 1 · 데이터 입력 오류 (Data Mapping Error)</span>
+              <h4 style="margin:8px 0 0; font-size:1.05rem;">'ロクいち！福岡' 노드 누락 및 <code>target_id</code> 오기재 수정</h4>
+            </div>
+            <div class="val-step-list">
+              <div class="val-step-item">
+                <span class="val-step-label">1. 문제 발견</span>
+                <span>해체 후 활동 5건 시각화 중 4건만 그래프에 나타나고 <code>ロクいち！福岡</code>가 연결되지 않는 누락 현상이 발견되었습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">2. 원인 확인</span>
+                <span>스프레드시트 관계 테이블 점검 결과, 해당 활동의 <code>target_id</code>가 <code>A01</code> 대신 <code>A02</code>로 잘못 입력되어 매핑이 어긋난 원천 데이터 오류로 확인되었습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">3. 수정 또는 해석</span>
+                <span>원천 데이터의 <code>target_id</code>를 <code>A01</code>로 정정해 재적재한 결과, 노드 12개와 관계 12건이 모두 정상 연결되어 해당 노드가 복원되었습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">4. 배운 점</span>
+                <span>시각화에서 기대한 노드가 빠졌을 때는 렌더링 문제가 아니라 원천 표의 고유 ID 매핑 정합성부터 교차 검증해야 함을 확인했습니다.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2: Query Condition Difference -->
+          <article class="validation-case-card">
+            <div>
+              <span class="findings-status-badge is-revised">사례 2 · 질의 조건 차이 (Query Logic Difference)</span>
+              <h4 style="margin:8px 0 0; font-size:1.05rem;">공동 활동 필터 쿼리 vs 전체 활동 조회 쿼리의 결과 차이</h4>
+            </div>
+            <div class="val-step-list">
+              <div class="val-step-item">
+                <span class="val-step-label">1. 문제 발견</span>
+                <span>동일한 데이터베이스를 대상으로 질의를 실행했는데도 어떤 화면에서는 활동 노드 수가 적게, 다른 화면에서는 더 많이 표시되는 차이가 나타났습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">2. 원인 확인</span>
+                <span>데이터 오류가 아니라, <code>WHERE p1.id &lt; p2.id</code> 조건으로 2인 이상 공동 출연만 추출한 쿼리(질의 2-A)와 개별 활동을 포함해 전체를 조회한 쿼리(질의 2-B)의 조건 차이 때문이었습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">3. 수정 또는 해석</span>
+                <span>두 쿼리 모두 정상 동작으로 판단하고, RQ2 공동 접점 분석에는 공동 출연 전용 쿼리를, 전체 활동 분포 확인에는 전체 조회 쿼리를 목적에 맞게 분리 적용했습니다.</span>
+              </div>
+              <div class="val-step-item">
+                <span class="val-step-label">4. 배운 점</span>
+                <span>그래프 결과를 해석할 때는 'DB 입력 누락(오류)'과 'Cypher WHERE/MATCH 조건에 따른 의도된 필터링 차이'를 반드시 구분해야 합니다.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PART 4: WHAT CAN OUR DATABASE ANSWER? -->
+      <div class="sub-block">
+        <div class="section-eyebrow">WHAT CAN OUR DATABASE ANSWER?</div>
+        <h3 class="sub-block-title"><span class="sub-num">04</span> 연구 결과 종합 평가 및 한계</h3>
+
+        <div class="answerability-grid">
+          <article class="editorial-card">
+            <span class="findings-status-badge is-good">RQ1 · 비교적 효과적으로 답변 가능</span>
+            <h4 style="margin:10px 0 6px;">해체 후 진로·소속사 경로</h4>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              멤버-소속사-재데뷔 그룹 구조가 명확히 모델링되어 그룹 재데뷔, 솔로, 배우 분화와 소속사 변동을 효과적으로 답변할 수 있었습니다.
+            </p>
+          </article>
+          <article class="editorial-card">
+            <span class="findings-status-badge is-revised">RQ2 · 수정 후 부분적으로 답변 가능</span>
+            <h4 style="margin:10px 0 6px;">해체 후 미디어 공동 출연 접점</h4>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              예능·라디오·화보·광고 노드를 통해 동시 출연 접점은 확인했으나, 협업의 질적 과정이나 사적 교류 강도는 측정할 수 없었습니다.
+            </p>
+          </article>
+          <article class="editorial-card">
+            <span class="findings-status-badge is-revised">RQ3 · 수정 후 기본 관계 확인 가능</span>
+            <h4 style="margin:10px 0 6px;">프로듀스48 동일 유닛 참여</h4>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              12명의 최종 멤버가 어느 유닛에 함께 참여했는지 비교할 수 있었으나, 전체 연습생이 빠진 표본으로 반복 패턴을 일반화하기에는 한계가 있었습니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="final-synthesis-box">
+          <div class="section-eyebrow" style="margin:0;">최종 결론 (Final Synthesis)</div>
+          <p style="margin:0; font-size:0.93rem; line-height:1.72;">
+            이번 연구에서 구축한 아이즈원 지식그래프는 멤버, 소속사, 재데뷔 그룹, 경연 유닛, 해체 후 활동 사이의 <strong>구조적 연결 관계와 이동 경로</strong>를 한눈에 추적하는 데 뚜렷한 강점을 보였습니다. 특히 초기에는 추상적이었던 연구 질문을 데이터 구조가 뒷받침할 수 있는 범위로 다듬고, 원천 ID 오기재와 질의 조건 차이를 구분해 점검함으로써 분석 결과의 신뢰도를 높일 수 있었습니다.
+          </p>
+          <p style="margin:0; font-size:0.93rem; line-height:1.72;">
+            반면, 협업의 질적 깊이나 사적 친분, 탈락자까지 포함한 경연 전체의 반복 규칙처럼 현재 그래프 스키마에 담기지 않은 요소는 DB만으로 단정할 수 없는 명확한 한계를 확인했습니다. 결국 지식그래프 연구의 성패는 방대한 데이터를 쌓는 것뿐만 아니라, <strong>질문과 데이터 모델의 정합성을 끊임없이 검증하고 정직한 해석 범위를 설정하는 과정</strong>에 있음을 확인했습니다.
+          </p>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            <button type="button" class="btn-primary jump-preset-btn" data-jump-preset="ALL" style="padding:10px 18px; font-size:0.86rem;">
+              Data Explorer에서 전체 그래프 확인하기 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: DATA EXPLORER ==================== -->
+    <section id="sec-explorer" class="editorial-frame reveal" aria-labelledby="explorerTitle">
+      <div class="section-header" style="margin-bottom:18px;">
+        <div>
+          <div class="section-eyebrow">Interactive Knowledge Graph Explorer</div>
+          <h2 id="explorerTitle" class="section-title">네트워크 탐색기 (Data Explorer)</h2>
+          <p class="section-desc">정적 DB 데이터로 내장된 IZ*ONE 지식그래프를 직접 탐색해 보세요. 노드를 클릭·드래그하거나 멤버별·연구 질문별 프리셋으로 연결망을 확인할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="graphStatsStrip"></div>
+
+      <div class="explorer-controls">
+        <div class="controls-row">
+          <input
+            type="search"
+            id="graphSearchInput"
+            class="control-input"
+            placeholder="노드 이름 검색 (예: 권은비, 르세라핌, 너무너무너무)..."
+            aria-label="노드 이름 검색"
+          />
+          <select id="nodeTypeFilter" class="control-select" aria-label="노드 유형 필터">
+            <option value="ALL">모든 노드 유형 (Class)</option>
+          </select>
+          <select id="relTypeFilter" class="control-select" aria-label="관계 유형 필터">
+            <option value="ALL">모든 관계 유형 (Relationship)</option>
+          </select>
+          <button type="button" class="btn-secondary" id="resetGraphBtn" style="padding:9px 16px;">초기화</button>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">연구 질문 프리셋:</span>
+          <button type="button" class="preset-btn is-active" data-preset="ALL">전체 네트워크</button>
+          <button type="button" class="preset-btn" data-preset="Q1">RQ1. 해체 후 진로·소속사</button>
+          <button type="button" class="preset-btn" data-preset="Q2">RQ2. 해체 후 공동 활동</button>
+          <button type="button" class="preset-btn" data-preset="Q3">RQ3. 프로듀스48 유닛</button>
+        </div>
+
+        <div class="preset-row" id="memberQuickFilterRow">
+          <span class="preset-label">멤버별 네트워크:</span>
+        </div>
+
+        <div class="query-insight-box" id="queryInsightBox"></div>
+      </div>
+
+      <div class="explorer-workspace">
+        <div class="graph-stage-card">
+          <canvas id="graphCanvas" aria-label="IZ*ONE 지식그래프 인터랙티브 네트워크"></canvas>
+          <div class="graph-tooltip" id="graphTooltip"></div>
+
+          <div class="graph-toolbar" role="toolbar" aria-label="그래프 화면 제어">
+            <button type="button" class="graph-tool-btn" id="zoomInBtn" title="확대">+</button>
+            <button type="button" class="graph-tool-btn" id="zoomOutBtn" title="축소">−</button>
+            <button type="button" class="graph-tool-btn" id="fitGraphBtn" title="화면에 맞춤">Fit</button>
+          </div>
+
+          <div class="graph-legend" id="graphLegend"></div>
+        </div>
+
+        <aside class="inspector-card" aria-label="선택된 노드 상세 정보" id="nodeInspector">
+          <div>
+            <div class="section-eyebrow">Node Inspector</div>
+            <h3 style="font-size:1.1rem; margin:0;">노드를 클릭해 상세 정보를 확인하세요</h3>
+          </div>
+          <p style="font-size:0.87rem; color:var(--text-muted); margin:0;">
+            그래프의 노드를 클릭하면 해당 개체의 클래스, 속성 정보, 그리고 연결된 모든 노드와 관계 유형이 표시됩니다. 노드를 드래그하거나 휠로 확대·축소할 수 있습니다.
+          </p>
+          <div class="prop-box">
+            <strong>추천 탐색 노드</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;" id="quickNodePicks"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: CONCLUSION ==================== -->
+    <section id="sec-conclusion" class="editorial-frame reveal" aria-labelledby="conclusionTitle">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Evaluation, Limitations &amp; Team Credits</div>
+          <h2 id="conclusionTitle" class="section-title">결론 및 연구 평가 (Conclusion)</h2>
+          <p class="section-desc">구축한 지식그래프가 초기 연구 질문에 얼마나 답할 수 있었는지 비판적으로 평가하고, 향후 확장 방향과 팀원 기여를 정리합니다.</p>
+        </div>
+      </div>
+
+      <!-- 7-1 Research Findings -->
+      <div>
+        <h3 class="sub-block-title"><span class="sub-num">7-1</span> Research Findings &amp; 질문별 답변 가능성 평가</h3>
+        <div class="grid-3" style="margin-top:14px;">
+          <article class="editorial-card is-soft">
+            <span class="scope-badge scope-in">RQ1 · 높은 답변 가능성</span>
+            <h4 style="margin:0 0 8px;">해체 이후 진로 분화 규명</h4>
+            <p style="font-size:0.88rem; margin:0;">
+              12명 멤버의 소속사(13곳), 재데뷔 그룹(IVE·LE SSERAFIM·SAY MY NAME), 솔로·배우 경로를 명확히 구조화하여 초기 질문에 충실히 답할 수 있었습니다.
+            </p>
+          </article>
+          <article class="editorial-card is-soft">
+            <span class="scope-badge scope-in">RQ2 · 질문 수정 후 규명</span>
+            <h4 style="margin:0 0 8px;">공동 출연을 통한 재연결 확인</h4>
+            <p style="font-size:0.88rem; margin:0;">
+              초기 질문('협업 진행 방식')은 데이터로 측정하기 어려워 '방송·화보·예능 접점'으로 수정했고, 그 결과 해체 후에도 다층적 미디어 접점이 이어짐을 확인했습니다.
+            </p>
+          </article>
+          <article class="editorial-card is-soft">
+            <span class="scope-badge scope-in">RQ3 · 부분적 규명 및 수정</span>
+            <h4 style="margin:0 0 8px;">유닛 동시 참여 현황 파악</h4>
+            <p style="font-size:0.88rem; margin:0;">
+              '반복 패턴' 파악은 12명 한정 데이터로는 한계가 있어 '같은 유닛 참여 멤버 확인'으로 수정했으며, 너무너무너무 1·2조 집중 현상을 시각적으로 확인했습니다.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 7-2 Limitations -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">7-2</span> Research Limitations (연구 한계)</h3>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="editorial-card">
+            <h4 style="margin:0 0 8px; color:var(--pink-deep);">1. 자료 수집 범위 및 2차 출처 의존</h4>
+            <p style="font-size:0.88rem; margin:0; color:var(--text-muted);">주로 나무위키 자료를 기반으로 수집하여 공식 소속사 발표나 전체 방송 편성표 대비 누락 가능성이 존재하며, 앨범·곡·사적 관계는 범위에서 제외했습니다.</p>
+          </div>
+          <div class="editorial-card">
+            <h4 style="margin:0 0 8px; color:var(--pink-deep);">2. 일부 활동 기록의 불완전성</h4>
+            <p style="font-size:0.88rem; margin:0; color:var(--text-muted);">해체 후 활동은 2인 이상 공동 대면 공식 활동 위주로 수집되어 단독 배우 작품이나 단독 라디오·콘텐츠까지 포괄하지 못한 측면이 있습니다.</p>
+          </div>
+          <div class="editorial-card">
+            <h4 style="margin:0 0 8px; color:var(--pink-deep);">3. 공동 출연과 실질적 협업의 차이</h4>
+            <p style="font-size:0.88rem; margin:0; color:var(--text-muted);">그래프 상 같은 예능·라디오 노드에 연결된 것은 물리적·매체적 접점을 의미할 뿐, 창작적 협업이나 사적 교류 강도를 직접 대변하지 않습니다.</p>
+          </div>
+          <div class="editorial-card">
+            <h4 style="margin:0 0 8px; color:var(--pink-deep);">4. 질문-모델 적합성 &amp; 시계열 변화 분석 한계</h4>
+            <p style="font-size:0.88rem; margin:0; color:var(--text-muted);">재데뷔 연도는 별도 시간 노드로 분리되었으나, 소속사 이적 시점이나 경연 라운드별 시간 흐름을 동적 시계열 그래프로 분석하기에는 추가 시간 속성이 필요합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-3 Future Directions -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">7-3</span> Future Directions <span style="font-size:0.78rem; font-weight:600; color:var(--pink-deep); background:var(--pink-light); padding:3px 10px; border-radius:999px;">향후 연구 제안 (실제 수행 결과와 구분)</span></h3>
+        <div class="grid-4" style="margin-top:12px;">
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong>시계열 네트워크 분석</strong>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:6px 0 0;">2018년~2026년 연도별 스냅샷 비교를 통한 관계망 밀도 변화 추적</p>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong>타 프로젝트 그룹 비교</strong>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:6px 0 0;">I.O.I, Wanna One 등 타 서바이벌 프로젝트 그룹과의 해체 후 분화 비교</p>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong>연결 강도·중심성 분석</strong>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:6px 0 0;">공동 출연 횟수를 간선 가중치로 부여해 매개 중심성·커뮤니티 탐지 수행</p>
+          </div>
+          <div class="editorial-card is-soft" style="padding:16px;">
+            <strong>데이터 범위 확장</strong>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:6px 0 0;">단독 연기 작품, 음반·피처링 협업, 글로벌 매거진 활동까지 스키마 확장</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-4 Team & Credits -->
+      <div class="sub-block">
+        <h3 class="sub-block-title"><span class="sub-num">7-4</span> Team &amp; Credits</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+          <strong>2026 디지털인문학응용 | C팀</strong> — Members: 백주연 · 유사라 · 심예린 · 봉문예 (기획서 및 README.md에 기록된 분담 내역 기준)
+        </p>
+
+        <div class="team-grid">
+          <div class="team-member-card">
+            <h4 class="team-member-name">백주연</h4>
+            <div class="team-member-dept">영어영문학과</div>
+            <p class="team-member-role">자료 심층 조사 · 프로듀스48 유닛 및 해체 후 활동 데이터 수집</p>
+          </div>
+          <div class="team-member-card">
+            <h4 class="team-member-name">유사라</h4>
+            <div class="team-member-dept">국어국문학과</div>
+            <p class="team-member-role">PPT 제작 · 재데뷔 그룹명 데이터 수집</p>
+          </div>
+          <div class="team-member-card">
+            <h4 class="team-member-name">심예린</h4>
+            <div class="team-member-dept">불어불문학과</div>
+            <p class="team-member-role">발표 · 7주차 중간 검토 및 데뷔 전후 소속사 데이터 수집</p>
+          </div>
+          <div class="team-member-card">
+            <h4 class="team-member-name">봉문예</h4>
+            <div class="team-member-dept">영어영문학과</div>
+            <p class="team-member-role">PPT 제작 · 해체 후 데뷔 연도 데이터 수집</p>
+          </div>
+        </div>
+
+        <div class="editorial-card is-soft" style="margin-top:16px; padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.86rem;">
+          <div>
+            <strong>데이터 출처:</strong>
+            <a href="https://namu.wiki/w/IZ*ONE" target="_blank" rel="noopener noreferrer" style="color:var(--pink-deep); text-decoration:underline;">나무위키 IZ*ONE</a> ·
+            <a href="https://docs.google.com/spreadsheets/d/1TmD9e-Kc0PZtY-NyvX70fhiGkm_bxaUUm0nDzXQrUFs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" style="color:var(--pink-deep); text-decoration:underline;">Google Sheets ((월) C팀_그룹 IZ*ONE)</a>
+          </div>
+          <div>
+            <strong>활용 도구:</strong> Neo4j · Cypher · Google Sheets · ChatGPT · Canva · KakaoTalk
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="맨 위로 이동">↑</button>
+
+  <footer class="site-footer">
+    <div><strong>2026 디지털인문학응용 | C팀</strong> — IZ*ONE: Mapping the Network of Members' Activities Before and After Disbandment</div>
+    <div style="margin-top:4px; font-size:0.78rem;">Members: 백주연 · 유사라 · 심예린 · 봉문예 · Static Single-File Knowledge Graph Presentation</div>
+  </footer>
+
+  <script>
+    /* ============================================================================
+       [IZ*ONE 지식그래프 정적 데이터셋 — (월)지식그래프DB_프로젝트_기획서.md 기반]
+       ※ 보안 원칙: 데이터베이스 접속 URI, 비밀번호, API 키는 HTML에 포함하지 않습니다.
+    ============================================================================ */
+    const CLASS_META = {
+      "인물": {
+        color: "#D64078",
+        radius: 16,
+        label: "인물 (12)",
+        proposalExpected: 12,
+        roleDesc: "네트워크의 중심 허브 노드. 모든 소속·재데뷔·유닛·출연 관계가 인물 노드에서 출발합니다.",
+        examples: "장원영, 미야와키 사쿠라, 권은비, 안유진 등 12인",
+        relations: ["소속되었다 → 연예기획사", "재데뷔하였다 → 아이돌그룹 / 시간", "활동하였다 → 아이돌그룹", "참여하였다 → 유닛", "출연하였다 / 선발되었다 → 해체 후 활동"]
+      },
+      "연예기획사": {
+        color: "#7C5295",
+        radius: 13,
+        label: "장소 · 연예기획사 (13)",
+        proposalExpected: 13,
+        roleDesc: "멤버들이 데뷔 전후 소속되었던 소속사 노드로, 이적 및 공동 소속 관계를 보여줍니다.",
+        examples: "스타쉽엔터테인먼트, 쏘스뮤직(하이브), 울림 엔터테인먼트 등",
+        relations: ["인물 —[소속되었다]→ 연예기획사"]
+      },
+      "시간": {
+        color: "#64748B",
+        radius: 11,
+        label: "시간 (3)",
+        proposalExpected: 3,
+        roleDesc: "아이즈원 해체 이후 멤버들의 재데뷔 시점(2021, 2022, 2024)을 연결하는 시간 노드입니다.",
+        examples: "2021, 2022, 2024",
+        relations: ["인물 —[재데뷔하였다]→ 시간"]
+      },
+      "아이돌그룹": {
+        color: "#E06C88",
+        radius: 14,
+        label: "아이돌그룹 (5)",
+        proposalExpected: 5,
+        roleDesc: "데뷔 전 기존 활동 그룹(HKT48, AKB48)과 해체 후 재데뷔 그룹(아이브, 르세라핌, 세이마이네임)을 나타냅니다.",
+        examples: "아이브, 르세라핌, 세이마이네임, HKT48, AKB48",
+        relations: ["인물 —[재데뷔하였다 / 활동하였다]→ 아이돌그룹"]
+      },
+      "유닛": {
+        color: "#D9822B",
+        radius: 10,
+        label: "유닛 · 프로듀스48 (20)",
+        proposalExpected: 20,
+        roleDesc: "프로듀스48 1차~파이널 경연곡 단위 노드로, 데뷔 이전 멤버 간 동시 참여 접점을 보여줍니다.",
+        examples: "너무너무너무 1조, 너무너무너무 2조, Rumor, 반해버리잖아?",
+        relations: ["인물 —[참여하였다]→ 유닛"]
+      },
+      "해체 후 활동": {
+        color: "#2E8B8B",
+        radius: 9,
+        label: "해체 후 활동 (74)",
+        proposalExpected: 73,
+        roleDesc: "해체 후 2인 이상이 대면·공식 참여한 예능·라디오·화보·공연·모델 노드로, 멤버 간 재연결 매개체 역할을 합니다.",
+        examples: "문명특급, 전효성의 꿈꾸는 라디오, クイズTHE違和感, 서든어택, 파리바게뜨",
+        relations: ["인물 —[출연하였다 / 선발되었다]→ 해체 후 활동"]
+      }
+    };
+
+    const QUERY_PRESETS = {
+      ALL: {
+        title: "전체 IZ*ONE 활동 네트워크",
+        description: "6개 클래스(인물, 연예기획사, 아이돌그룹, 프로듀스48 유닛, 해체 후 활동, 시간)와 6개 관계 유형 전체를 탐색합니다."
+      },
+      Q1: {
+        title: "RQ1. 해체 이후 멤버들의 진로·소속사·그룹 재데뷔 분화",
+        description: "소속되었다 · 재데뷔하였다 · 활동하였다 관계를 중심으로 12명의 멤버가 아이돌 그룹 재데뷔(5명), 솔로 가수(4명), 배우(3명)로 분화되고 소속사가 변동된 경로를 확인합니다."
+      },
+      Q2: {
+        title: "RQ2. 해체 이후 방송·라디오·화보·광고 공동 활동 접점",
+        description: "출연하였다 · 선발되었다 관계를 필터링하여 최예나·이채연, 미야와키 사쿠라·야부키 나코·혼다 히토미, 권은비·강혜원·김민주·조유리 등이 해체 이후에도 미디어 콘텐츠를 매개로 연결되는 양상을 탐색합니다."
+      },
+      Q3: {
+        title: "RQ3. 프로듀스48 방영 당시 유닛 공동 참여 네트워크",
+        description: "참여하였다 관계를 중심으로 '너무너무너무 1조'(4명)와 '너무너무너무 2조'(4명), 파이널 경연곡('반해버리잖아?' 5명, '앞으로 잘 부탁해' 7명) 등의 유닛 연결망을 탐색합니다."
+      }
+    };
+
+    function buildGraphData() {
+      const nodes = [];
+      const links = [];
+      const nodeMap = new Map();
+
+      function addNode(id, type, desc, props) {
+        if (!nodeMap.has(id)) {
+          const n = { id, label: id, type, desc: desc || type, props: props || {} };
+          nodeMap.set(id, n);
+          nodes.push(n);
+        }
+        return id;
+      }
+
+      function addLink(source, target, rel, note) {
+        if (nodeMap.has(source) && nodeMap.has(target)) {
+          links.push({ source, target, rel, note: note || "" });
+        }
+      }
+
+      // 1. 인물 (12)
+      const members = [
+        ["권은비", "아이즈원 출신 멤버", { 진로: "솔로 가수 데뷔(2021)", 소속사: "울림 엔터테인먼트 → 알비더블유" }],
+        ["미야와키 사쿠라", "아이즈원 출신 멤버", { 진로: "르세라핌 그룹 데뷔(2022)", 소속사: "A.M. 엔터테인먼트 → 쏘스뮤직(하이브)" }],
+        ["강혜원", "아이즈원 출신 멤버", { 진로: "배우 데뷔(2021)", 소속사: "8D 엔터테인먼트 → Peace 엔터테인먼트" }],
+        ["최예나", "아이즈원 출신 멤버", { 진로: "솔로 가수 데뷔(2022)", 소속사: "위에화 엔터테인먼트" }],
+        ["이채연", "아이즈원 출신 멤버", { 진로: "솔로 가수 데뷔(2022)", 소속사: "WM 엔터테인먼트" }],
+        ["김채원", "아이즈원 출신 멤버", { 진로: "르세라핌 그룹 데뷔(2022)", 소속사: "울림 엔터테인먼트 → 쏘스뮤직(하이브)" }],
+        ["김민주", "아이즈원 출신 멤버", { 진로: "배우 데뷔", 소속사: "매니지먼트 숲" }],
+        ["야부키 나코", "아이즈원 출신 멤버", { 진로: "기존 그룹(HKT48) → 배우", 소속사: "TWIN PLANET" }],
+        ["혼다 히토미", "아이즈원 출신 멤버", { 진로: "기존 그룹(AKB48) → SAY MY NAME(2024)", 소속사: "iNCODE" }],
+        ["조유리", "아이즈원 출신 멤버", { 진로: "솔로 가수 데뷔(2021)", 소속사: "웨이크원" }],
+        ["안유진", "아이즈원 출신 멤버", { 진로: "아이브(IVE) 리더(2021)", 소속사: "스타쉽엔터테인먼트" }],
+        ["장원영", "아이즈원 출신 멤버", { 진로: "아이브(IVE) 멤버(2021)", 소속사: "스타쉽엔터테인먼트" }]
+      ];
+      members.forEach(([name, desc, props]) => addNode(name, "인물", desc, props));
+
+      // 2. 연예기획사 (13)
+      const agencies = [
+        ["울림 엔터테인먼트", { 소속이력: "권은비(전), 김채원(전)" }],
+        ["A.M. 엔터테인먼트", { 소속이력: "미야와키 사쿠라(전)" }],
+        ["스타쉽엔터테인먼트", { 소속이력: "안유진, 장원영" }],
+        ["쏘스뮤직(하이브)", { 소속이력: "미야와키 사쿠라, 김채원" }],
+        ["8D 엔터테인먼트", { 소속이력: "강혜원(전)" }],
+        ["Peace 엔터테인먼트", { 소속이력: "강혜원" }],
+        ["알비더블유", { 소속이력: "권은비" }],
+        ["웨이크원", { 소속이력: "조유리" }],
+        ["iNCODE", { 소속이력: "혼다 히토미" }],
+        ["WM 엔터테인먼트", { 소속이력: "이채연" }],
+        ["위에화 엔터테인먼트", { 소속이력: "최예나" }],
+        ["매니지먼트 숲", { 소속이력: "김민주" }],
+        ["TWIN PLANET", { 소속이력: "야부키 나코" }]
+      ];
+      agencies.forEach(([name, props]) => addNode(name, "연예기획사", "연예 기획사", props));
+
+      [
+        ["권은비", "울림 엔터테인먼트", "이전 소속"],
+        ["권은비", "알비더블유", "현 소속"],
+        ["미야와키 사쿠라", "A.M. 엔터테인먼트", "이전 소속"],
+        ["미야와키 사쿠라", "쏘스뮤직(하이브)", "현 소속"],
+        ["강혜원", "8D 엔터테인먼트", "이전 소속"],
+        ["강혜원", "Peace 엔터테인먼트", "현 소속"],
+        ["최예나", "위에화 엔터테인먼트", "소속"],
+        ["이채연", "WM 엔터테인먼트", "소속"],
+        ["김채원", "울림 엔터테인먼트", "이전 소속"],
+        ["김채원", "쏘스뮤직(하이브)", "현 소속"],
+        ["김민주", "매니지먼트 숲", "소속"],
+        ["야부키 나코", "TWIN PLANET", "소속"],
+        ["혼다 히토미", "iNCODE", "소속"],
+        ["조유리", "웨이크원", "소속"],
+        ["안유진", "스타쉽엔터테인먼트", "소속"],
+        ["장원영", "스타쉽엔터테인먼트", "소속"]
+      ].forEach(([m, a, note]) => addLink(m, a, "소속되었다", note));
+
+      // 3. 시간 (3) & 4. 아이돌그룹 (5)
+      ["2021", "2022", "2024"].forEach(y => addNode(y, "시간", "아이즈원 해체 후 재데뷔 년도", { 연도: y }));
+
+      const groups = [
+        ["아이브", "아이즈원 해체 후 데뷔", { 데뷔일: "2021", 멤버: "안유진, 장원영" }],
+        ["르세라핌", "아이즈원 해체 후 데뷔", { 데뷔일: "2022", 멤버: "미야와키 사쿠라, 김채원" }],
+        ["세이마이네임", "아이즈원 해체 후 데뷔", { 데뷔일: "2024", 멤버: "혼다 히토미" }],
+        ["HKT48", "아이즈원 데뷔 전 그룹", { 데뷔일: "2013", 멤버: "미야와키 사쿠라, 야부키 나코" }],
+        ["AKB48", "아이즈원 데뷔 전 그룹", { 데뷔일: "2006 / 2014", 멤버: "미야와키 사쿠라, 혼다 히토미" }]
+      ];
+      groups.forEach(([name, desc, props]) => addNode(name, "아이돌그룹", desc, props));
+
+      addLink("안유진", "아이브", "재데뷔하였다", "2021년 리더");
+      addLink("장원영", "아이브", "재데뷔하였다", "2021년");
+      addLink("미야와키 사쿠라", "르세라핌", "재데뷔하였다", "2022년");
+      addLink("김채원", "르세라핌", "재데뷔하였다", "2022년 리더");
+      addLink("혼다 히토미", "세이마이네임", "재데뷔하였다", "2024년");
+
+      addLink("미야와키 사쿠라", "HKT48", "활동하였다", "데뷔 전 그룹");
+      addLink("야부키 나코", "HKT48", "활동하였다", "데뷔 전·후 그룹");
+      addLink("미야와키 사쿠라", "AKB48", "활동하였다", "겸임");
+      addLink("혼다 히토미", "AKB48", "활동하였다", "데뷔 전·후 그룹");
+
+      [
+        ["권은비", "2021", "솔로 데뷔"],
+        ["강혜원", "2021", "배우 데뷔"],
+        ["조유리", "2021", "솔로 데뷔"],
+        ["안유진", "2021", "아이브 데뷔"],
+        ["장원영", "2021", "아이브 데뷔"],
+        ["최예나", "2022", "솔로 데뷔"],
+        ["이채연", "2022", "솔로 데뷔"],
+        ["미야와키 사쿠라", "2022", "르세라핌 데뷔"],
+        ["김채원", "2022", "르세라핌 데뷔"],
+        ["혼다 히토미", "2024", "세이마이네임 데뷔"]
+      ].forEach(([m, y, note]) => addLink(m, y, "재데뷔하였다", note));
+
+      // 5. 유닛 (20)
+      const units = [
+        ["귀를 기울이면 2조", "1차 경연곡", ["야부키 나코"]],
+        ["너무너무너무 1조", "1차 경연곡", ["안유진", "혼다 히토미", "장원영", "최예나"]],
+        ["너무너무너무 2조", "1차 경연곡", ["미야와키 사쿠라", "이채연", "김민주", "권은비"]],
+        ["우아하게 1조", "1차 경연곡", ["김채원"]],
+        ["붐바야 2조", "1차 경연곡", ["강혜원"]],
+        ["단발머리 1조", "1차 경연곡", ["조유리"]],
+        ["에너제틱", "2차 경연곡", ["조유리"]],
+        ["다시 만난 세계", "2차 경연곡", ["야부키 나코", "김채원"]],
+        ["뚜두뚜두", "2차 경연곡", ["미야와키 사쿠라"]],
+        ["Side to Side", "2차 경연곡", ["장원영"]],
+        ["Sorry Not Sorry", "2차 경연곡", ["권은비", "안유진", "최예나", "이채연"]],
+        ["Touch", "2차 경연곡", ["혼다 히토미", "김민주"]],
+        ["1000%", "3차 경연곡", ["이채연", "김민주"]],
+        ["너에게 닿기를", "3차 경연곡", ["야부키 나코", "조유리", "김채원"]],
+        ["I AM", "3차 경연곡", ["최예나", "안유진"]],
+        ["Rollin’ Rollin’", "3차 경연곡", ["혼다 히토미", "장원영"]],
+        ["Rumor", "3차 경연곡", ["권은비"]],
+        ["다시 만나", "3차 경연곡", ["강혜원", "미야와키 사쿠라"]],
+        ["반해버리잖아?", "파이널 경연곡", ["권은비", "최예나", "미야와키 사쿠라", "강혜원", "김채원"]],
+        ["앞으로 잘 부탁해", "파이널 경연곡", ["혼다 히토미", "조유리", "장원영", "안유진", "김민주", "야부키 나코", "이채연"]]
+      ];
+      units.forEach(([uName, round, list]) => {
+        addNode(uName, "유닛", `프로듀스 48 ${round}`, { 라운드: round, 참여멤버: list.join(", ") });
+        list.forEach(m => addLink(m, uName, "참여하였다", round));
+      });
+
+      // 6. 해체 후 활동 (기획서 개체 추출표 실수록 74건)
+      const activities = [
+        ["ロクいち！福岡", "예능", "2021년", ["미야와키 사쿠라", "야부키 나코"]],
+        ["문명특급", "예능", "2021년", ["최예나", "이채연"]],
+        ["INDEED 잡지 Vol.12", "화보", "2021년", ["권은비", "김채원"]],
+        ["クイズTHE違和感", "예능", "2021년", ["미야와키 사쿠라", "야부키 나코", "혼다 히토미"]],
+        ["전효성의 꿈꾸는 라디오", "라디오", "2021년", ["최예나", "이채연"]],
+        ["ELLE 8월호", "화보", "2021년", ["강혜원", "조유리"]],
+        ["에스콰이어 2021년 8월호", "화보", "2021년", ["권은비", "김채원"]],
+        ["Singles 2021년 8월호", "화보", "2021년", ["권은비", "김채원"]],
+        ["今夜、咲良の木の下で", "라디오", "2021년", ["미야와키 사쿠라", "야부키 나코"]],
+        ["구해줘! 숙소", "예능", "2021년", ["최예나", "김민주"]],
+        ["예나는 동물탐정_03", "예능", "2021년", ["최예나", "조유리"]],
+        ["아돌라 여행사: 혬챈율의 칫힝트립", "예능", "2021년", ["강혜원", "이채연", "조유리"]],
+        ["예나는 동물탐정_08", "예능", "2021년", ["권은비", "최예나"]],
+        ["아돌라스쿨 홈커밍데이_2021-10", "예능", "2021년", ["강혜원", "조유리"]],
+        ["박소현의 러브게임", "라디오", "2021년", ["권은비", "조유리"]],
+        ["IDOL RADIO", "라디오", "2021년", ["권은비", "조유리"]],
+        ["99즈 게임", "예능", "2021년", ["강혜원", "최예나"]],
+        ["STATION Z", "라디오", "2021년", ["권은비", "조유리"]],
+        ["예나는 동물탐정_16", "예능", "2021년", ["최예나", "김민주"]],
+        ["2021 MBC 가요대제전", "공연", "2021년", ["김민주", "안유진", "장원영"]],
+        ["스튜디오 문나잇", "예능", "2022년", ["권은비", "강혜원", "조유리"]],
+        ["아돌라스쿨 홈커밍데이_2022-01", "예능", "2022년", ["권은비", "이채연"]],
+        ["우리 식구 됐어요", "예능", "2022년", ["강혜원", "이채연"]],
+        ["비밀:리에", "예능", "2022년", ["권은비", "강혜원"]],
+        ["아돌라 여행사: 혬율비의 칫힝트립2", "예능", "2022년", ["권은비", "강혜원", "조유리"]],
+        ["쇼! 음악중심", "음악 방송", "2022년", ["김민주", "조유리"]],
+        ["Secret Doors", "공연", "2022년", ["권은비", "이채연"]],
+        ["IDOL RADIO 시즌 2", "라디오", "2022년", ["최예나", "조유리"]],
+        ["배성재의 TEN_2022-07", "라디오", "2022년", ["최예나", "조유리"]],
+        ["슈퍼핑거 시즌 3", "예능", "2022년", ["권은비", "이채연"]],
+        ["세리자베스", "예능", "2022년", ["권은비", "최예나"]],
+        ["2022 추석 아이돌스타 선수권대회", "예능", "2022년", ["최예나", "조유리"]],
+        ["아돌라 여행사: 은연히의 칫힝트립3", "예능", "2022년", ["권은비", "이채연", "혼다 히토미"]],
+        ["웬디의 영스트리트", "라디오", "2022년", ["권은비", "이채연"]],
+        ["아이키의 Thumbs Up", "예능", "2022년", ["권은비", "이채연"]],
+        ["GOT7 영재의 친한친구", "라디오", "2022년", ["권은비", "이채연"]],
+        ["두시탈출 컬투쇼", "라디오", "2022년", ["권은비", "이채연", "조유리"]],
+        ["배성재의 TEN_2022-11", "라디오", "2022년", ["권은비", "이채연"]],
+        ["후루야 마사유키의 POP★A", "라디오", "2022년", ["야부키 나코", "조유리"]],
+        ["보이즈 플래닛: 스타 이즈 본", "예능", "2022년", ["권은비", "최예나"]],
+        ["겁도 없꾸라", "예능", "2023년", ["미야와키 사쿠라", "최예나"]],
+        ["서든어택", "모델", "2023년", ["권은비", "강혜원"], "선발되었다"],
+        ["혜미리예채파", "예능", "2023년", ["최예나", "김채원"]],
+        ["걸스 나잇 아웃_2023-05", "예능", "2023년", ["최예나", "조유리"]],
+        ["걸스 나잇 아웃_2023-06", "예능", "2023년", ["최예나", "이채연"]],
+        ["야부키 나코의 레코멘!_2023-08", "라디오", "2023년", ["최예나", "야부키 나코"]],
+        ["LOVE IT!_2023-08", "예능", "2023년", ["최예나", "야부키 나코", "혼다 히토미"]],
+        ["권은비의 영스트리트_2023-08", "라디오", "2023년", ["권은비", "조유리"]],
+        ["선넘는 맵찔이", "예능", "2023년", ["권은비", "조유리"]],
+        ["권은비의 영스트리트_2023-09", "라디오", "2023년", ["권은비", "이채연"]],
+        ["전지적 참견 시점_2023-12", "예능", "2023년", ["권은비", "최예나", "김민주"]],
+        ["권은비의 영스트리트_2023-12", "라디오", "2023년", ["권은비", "강혜원"]],
+        ["ANOTHER SKY", "예능", "2023년", ["최예나", "야부키 나코"]],
+        ["야부키 나코의 레코멘!_2024-01", "라디오", "2024년", ["야부키 나코", "혼다 히토미"]],
+        ["LOVE IT!_2024-01", "예능", "2024년", ["야부키 나코", "혼다 히토미"]],
+        ["킹스미스", "예능", "2024년", ["이채연", "조유리"]],
+        ["야부키 나코의 레코멘!_2024-02", "라디오", "2024년", ["최예나", "야부키 나코"]],
+        ["LOVE IT!_2024-02", "예능", "2024년", ["최예나", "야부키 나코"]],
+        ["인싸동 술찌_2024-02", "예능", "2024년", ["강혜원", "이채연"]],
+        ["인싸동 술찌_2024-04", "예능", "2024년", ["이채연", "조유리"]],
+        ["권은비의 영스트리트_2024-07", "라디오", "2024년", ["권은비", "강혜원", "이채연"]],
+        ["보그 코리아 9월호", "화보", "2024년", ["권은비", "최예나"]],
+        ["하루하루 채연이_2024-10", "예능", "2024년", ["권은비", "이채연", "김민주", "조유리"]],
+        ["하루하루 채연이_2024-11", "예능", "2024년", ["강혜원", "최예나", "이채연", "김민주", "조유리"]],
+        ["문명특급 낭정순 밴드", "예능", "2025년", ["권은비", "최예나"]],
+        ["방가방가 채연이", "예능", "2025년", ["권은비", "이채연"]],
+        ["은비theYapper", "예능", "2025년", ["권은비", "최예나", "김채원", "김민주"]],
+        ["덕통사고2", "예능", "2025년", ["이채연", "혼다 히토미"]],
+        ["티어메이커", "예능", "2025년", ["권은비", "최예나"]],
+        ["파리바게뜨", "모델", "2025년", ["권은비", "김민주"], "선발되었다"],
+        ["놀라운 토요일", "예능", "2026년", ["최예나", "이채연"]],
+        ["네모로부터 시작된, 잡힐 듯 말 듯 한 이세계: 극장판_01", "무대", "2026년", ["최예나", "혼다 히토미"]],
+        ["네모로부터 시작된, 잡힐 듯 말 듯 한 이세계: 극장판_02", "무대", "2026년", ["최예나", "조유리"]],
+        ["전지적 참견 시점_2026-09", "예능", "2026년", ["최예나", "김민주"]]
+      ];
+
+      activities.forEach(([title, kind, year, list, customRel]) => {
+        addNode(title, "해체 후 활동", `${kind} · ${year}`, { 장르: kind, 연도: year, 참여멤버: list.join(", ") });
+        const rel = customRel || "출연하였다";
+        list.forEach(m => addLink(m, title, rel, `${year} · ${kind}`));
+      });
+
+      return { nodes, links };
+    }
+
+    const GRAPH_DATA = buildGraphData();
+
+    /* ============================================================================
+       [UI 초기화 & 인터랙티브 로직]
+    ============================================================================ */
+    (function () {
+      // 1. Hero Constellation Graphic (12 Member Nodes around IZ*ONE)
+      const memberNodes = GRAPH_DATA.nodes.filter(n => n.type === "인물");
+      const linksG = document.getElementById("heroConstellationLinks");
+      const nodesG = document.getElementById("heroConstellationNodes");
+      const cx = 210, cy = 165, rOuter = 118;
+
+      memberNodes.forEach((m, idx) => {
+        const ang = (idx / memberNodes.length) * Math.PI * 2 - Math.PI / 2;
+        const nx = cx + Math.cos(ang) * rOuter;
+        const ny = cy + Math.sin(ang) * rOuter;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", cx);
+        line.setAttribute("y1", cy);
+        line.setAttribute("x2", nx);
+        line.setAttribute("y2", ny);
+        linksG.appendChild(line);
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", nx);
+        c.setAttribute("cy", ny);
+        c.setAttribute("r", 15);
+        c.setAttribute("fill", "#FFFFFF");
+        c.setAttribute("stroke", "#D64078");
+        c.setAttribute("stroke-width", "2");
+
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", nx);
+        t.setAttribute("y", ny + 3.5);
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("fill", "#2F262B");
+        t.setAttribute("font-size", "8.2");
+        t.setAttribute("font-weight", "700");
+        t.textContent = m.label.split(" ").slice(-1)[0];
+
+        g.appendChild(c);
+        g.appendChild(t);
+        nodesG.appendChild(g);
+      });
+      document.getElementById("heroNodeBadge").textContent = `${GRAPH_DATA.nodes.length} Nodes · ${GRAPH_DATA.links.length} Edges`;
+
+      // 2. Section 2: 12 Member Cards -> Jump to Explorer & Focus
+      const designGrid = document.getElementById("designMembersGrid");
+      designGrid.innerHTML = memberNodes.map(m => `
+        <button type="button" class="member-card-btn" data-focus-member="${m.id}">
+          <span class="member-avatar-dot" aria-hidden="true">${m.label.charAt(0)}</span>
+          <span class="member-card-name">${m.label}</span>
+          <span class="member-card-path">${m.props.진로}</span>
+        </button>
+      `).join("");
+
+      // 3. Section 3-1: Searchable Instance Table
+      let showAllInstances = false;
+      const instClassSel = document.getElementById("instanceClassFilter");
+      Object.keys(CLASS_META).forEach(cls => {
+        const opt = document.createElement("option");
+        opt.value = cls;
+        opt.textContent = CLASS_META[cls].label;
+        instClassSel.appendChild(opt);
+      });
+
+      function renderInstanceTable() {
+        const q = document.getElementById("instanceSearchInput").value.trim().toLowerCase();
+        const clsFilter = instClassSel.value;
+
+        const filtered = GRAPH_DATA.nodes.filter(n => {
+          if (clsFilter !== "ALL" && n.type !== clsFilter) return false;
+          if (!q) return true;
+          const propStr = Object.entries(n.props || {}).map(([k, v]) => `${k} ${v}`).join(" ").toLowerCase();
+          return n.label.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q) || propStr.includes(q);
+        });
+
+        const limit = (showAllInstances || q || clsFilter !== "ALL") ? filtered.length : 12;
+        const slice = filtered.slice(0, limit);
+
+        document.getElementById("instanceCountDisplay").textContent = `검색 결과 ${filtered.length}개 / 전체 ${GRAPH_DATA.nodes.length}개`;
+        document.getElementById("instanceTableBody").innerHTML = slice.map(n => {
+          const meta = CLASS_META[n.type];
+          const propText = Object.entries(n.props || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+          return `
+            <tr>
+              <td><strong>${n.label}</strong></td>
+              <td><span class="class-dot-badge" style="background:${meta.color};">${n.type}</span></td>
+              <td>${n.desc}</td>
+              <td style="color:var(--text-muted); font-size:0.83rem;">${propText || "-"}</td>
+            </tr>
+          `;
+        }).join("");
+
+        document.getElementById("instanceTableFootnote").textContent =
+          slice.length < filtered.length
+            ? `현재 대표 개체 ${slice.length}건 표시 중 (전체 ${filtered.length}건 중)`
+            : `총 ${filtered.length}건 표시 완료`;
+
+        const toggleBtn = document.getElementById("toggleAllInstancesBtn");
+        toggleBtn.style.display = (q || clsFilter !== "ALL") ? "none" : "inline-flex";
+        toggleBtn.textContent = showAllInstances ? "요약 보기 (12건)" : `전체 ${GRAPH_DATA.nodes.length}개 개체 펼치기`;
+      }
+
+      document.getElementById("instanceSearchInput").addEventListener("input", renderInstanceTable);
+      instClassSel.addEventListener("change", renderInstanceTable);
+      document.getElementById("toggleAllInstancesBtn").addEventListener("click", () => {
+        showAllInstances = !showAllInstances;
+        renderInstanceTable();
+      });
+      renderInstanceTable();
+
+      // 4. Section 3-2: Class Definitions (Synced Colors + Proposal vs Actual Counts)
+      const classCounts = {};
+      GRAPH_DATA.nodes.forEach(n => { classCounts[n.type] = (classCounts[n.type] || 0) + 1; });
+
+      document.getElementById("classDefGrid").innerHTML = Object.entries(CLASS_META).map(([cls, meta]) => `
+        <article class="class-def-card" style="border-top-color:${meta.color};">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="class-dot-badge" style="background:${meta.color};">${cls}</span>
+            <div class="count-compare-line">
+              <span class="count-chip">기획서 예상 ${meta.proposalExpected}건</span>
+              <span class="count-chip" style="border-color:${meta.color}; color:${meta.color}; font-weight:700;">실제 DB ${classCounts[cls] || 0}건</span>
+            </div>
+          </div>
+          <div style="font-size:0.86rem; color:var(--text-main);">${meta.roleDesc}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:auto; padding-top:8px; border-top:1px solid var(--border-hairline);">
+            <strong>대표 개체:</strong> ${meta.examples}
+          </div>
+        </article>
+      `).join("");
+
+      // 5. Section 3-4: Node vs Relationship vs Property Anatomy Highlighter
+      function renderAnatomy(mode) {
+        const stage = document.getElementById("anatomyDiagramStage");
+        const isNode = mode === "node";
+        const isRel = mode === "rel";
+        const isProp = mode === "prop";
+
+        const explanations = {
+          node: "<strong>개체 (Node):</strong> 독립적으로 존재하는 실체입니다. 예에서는 <code>안유진</code>(인물)과 <code>아이브</code>(아이돌그룹)가 각각 원형 노드로 표현됩니다.",
+          rel: "<strong>관계 (Relationship):</strong> 두 개체를 연결하는 방향성 있는 동사 간선입니다. <code>안유진 —[재데뷔하였다]→ 아이브</code>처럼 출발·도착 방향과 의미를 가집니다.",
+          prop: "<strong>속성 (Property):</strong> 개체나 관계에 붙는 세부 Key-Value 정보입니다. 예: 인물 노드 속성 <code>진로: '아이브(IVE) 리더'</code>, 그룹 노드 속성 <code>데뷔일: '2021'</code>."
+        };
+
+        stage.innerHTML = `
+          <svg viewBox="0 0 680 130" width="100%" style="background:#FFFFFF; border-radius:14px; border:1px solid var(--border-hairline);" role="img" aria-label="개체 관계 속성 비교 다이어그램">
+            <defs>
+              <marker id="anaArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="${isRel ? "#B53D70" : "#9A8991"}" />
+              </marker>
+            </defs>
+            <g opacity="${isRel || isProp ? 0.45 : 1}">
+              <rect x="24" y="24" width="190" height="82" rx="18" fill="${isNode ? "#D64078" : "#FFF0F6"}" stroke="#D64078" stroke-width="${isNode ? 3 : 1.5}" />
+              <text x="119" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="${isNode ? "#FFF" : "#2F262B"}">안유진 (:인물)</text>
+              <rect x="38" y="64" width="162" height="28" rx="8" fill="#FFFFFF" stroke="${isProp ? "#B53D70" : "#E5D3DB"}" stroke-width="${isProp ? 2.5 : 1}" opacity="${isProp ? 1 : 0.9}" />
+              <text x="119" y="82" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#B53D70" font-weight="${isProp ? 700 : 500}">진로: "아이브 리더"</text>
+            </g>
+
+            <g opacity="${isNode || isProp ? 0.55 : 1}">
+              <line x1="224" y1="65" x2="446" y2="65" stroke="${isRel ? "#B53D70" : "#8F7C85"}" stroke-width="${isRel ? 3.5 : 1.8}" marker-end="url(#anaArrow)" />
+              <rect x="275" y="39" width="124" height="28" rx="14" fill="${isRel ? "#B53D70" : "#FFF0F6"}" stroke="#B53D70" stroke-width="1.5" />
+              <text x="337" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isRel ? "#FFF" : "#B53D70"}">[:재데뷔하였다]</text>
+            </g>
+
+            <g opacity="${isRel || isProp ? 0.45 : 1}">
+              <rect x="462" y="24" width="194" height="82" rx="18" fill="${isNode ? "#E06C88" : "#FFF0F6"}" stroke="#E06C88" stroke-width="${isNode ? 3 : 1.5}" />
+              <text x="559" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="${isNode ? "#FFF" : "#2F262B"}">아이브 (:아이돌그룹)</text>
+              <rect x="476" y="64" width="166" height="28" rx="8" fill="#FFFFFF" stroke="${isProp ? "#B53D70" : "#E5D3DB"}" stroke-width="${isProp ? 2.5 : 1}" />
+              <text x="559" y="82" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#B53D70" font-weight="${isProp ? 700 : 500}">데뷔일: "2021"</text>
+            </g>
+          </svg>
+          <p style="margin:12px 0 0; font-size:0.88rem; color:var(--text-main);">${explanations[mode]}</p>
+        `;
+      }
+
+      document.querySelectorAll(".anatomy-tabs .soft-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".anatomy-tabs .soft-tab").forEach(b => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          renderAnatomy(btn.dataset.anatomy);
+        });
+      });
+      renderAnatomy("node");
+
+      // 6. Section 3-5: Interactive Conceptual Schema
+      function selectSchemaClass(clsName) {
+        const meta = CLASS_META[clsName];
+        if (!meta) return;
+        document.getElementById("schemaInfoBox").innerHTML = `
+          <div>
+            <span class="class-dot-badge" style="background:${meta.color}; margin-bottom:8px;">${clsName}</span>
+            <h4 style="margin:4px 0 8px; font-size:1.1rem;">선택 클래스 연결 구조</h4>
+            <p style="margin:0 0 12px; font-size:0.87rem; color:var(--text-muted);">${meta.roleDesc}</p>
+            <strong style="font-size:0.84rem; color:var(--pink-deep); display:block; margin-bottom:6px;">연결 가능한 관계 유형</strong>
+            <ul style="margin:0; padding-left:18px; font-size:0.85rem; display:flex; flex-direction:column; gap:5px;">
+              ${meta.relations.map(r => `<li><code>${r}</code></li>`).join("")}
+            </ul>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); padding-top:10px; border-top:1px solid var(--border-hairline);">
+            왼쪽 개념도의 다른 클래스를 클릭해 연결 규칙을 비교해 보세요.
+          </div>
+        `;
+      }
+      document.querySelectorAll(".schema-node-btn").forEach(el => {
+        el.addEventListener("click", () => selectSchemaClass(el.dataset.schemaCls));
+      });
+      selectSchemaClass("인물");
+
+      // 7. Copy Cypher buttons
+      document.querySelectorAll(".copy-cypher-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const pre = document.getElementById(btn.dataset.copyTarget);
+          if (!pre) return;
+          try {
+            await navigator.clipboard.writeText(pre.textContent);
+            btn.textContent = "복사 완료!";
+          } catch (_) {
+            btn.textContent = "선택 후 복사";
+          }
+          setTimeout(() => { btn.textContent = "코드 복사"; }, 2000);
+        });
+      });
+
+      // 8. Navigation Scroll-Spy & Mobile Drawer
+      const navLinks = document.querySelectorAll(".nav-link");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("is-open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("is-open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
+          mobileDrawer.classList.remove("is-open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      const sectionIds = ["sec-overview", "sec-design", "sec-modeling", "sec-methodology", "sec-analysis", "sec-findings", "sec-explorer", "sec-conclusion"];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(l => l.classList.toggle("is-active", l.dataset.sec === id));
+            }
+          });
+        }, { rootMargin: "-30% 0px -55% 0px" });
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06 });
+        document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-revealed"));
+      }
+
+      const backBtn = document.getElementById("backToTopBtn");
+      window.addEventListener("scroll", () => {
+        backBtn.classList.toggle("is-visible", window.scrollY > 420);
+      });
+      backBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      /* ==========================================================================
+         9. SECTION 6: INTERACTIVE NEO4J DATA EXPLORER (Canvas Force Graph)
+      ========================================================================== */
+      const canvas = document.getElementById("graphCanvas");
+      const ctx = canvas.getContext("2d");
+      let simNodes = [];
+      let simLinks = [];
+      let visibleNodeIds = new Set();
+      let visibleLinkSet = new Set();
+      let selectedNode = null;
+      let hoveredNode = null;
+      let draggingNode = null;
+      let isPanning = false;
+      let panStart = { x: 0, y: 0 };
+      let camera = { x: 0, y: 0, scale: 0.92 };
+      let activePreset = "ALL";
+      let activeMemberFilter = "ALL";
+      let searchQuery = "";
+      let filterNodeType = "ALL";
+      let filterRelType = "ALL";
+      let animFrameId = null;
+      let simAlpha = 1;
+
+      function renderExplorerChrome() {
+        const nodeTypes = [...new Set(GRAPH_DATA.nodes.map(n => n.type))];
+        const relTypes = [...new Set(GRAPH_DATA.links.map(l => l.rel))];
+
+        document.getElementById("graphStatsStrip").innerHTML = [
+          { label: "전체 노드 수 (Entities)", value: GRAPH_DATA.nodes.length },
+          { label: "전체 관계 수 (Relationships)", value: GRAPH_DATA.links.length },
+          { label: "클래스 수 (Classes)", value: nodeTypes.length },
+          { label: "관계 유형 수 (Relation Types)", value: relTypes.length }
+        ].map(s => `
+          <div class="stat-card">
+            <div class="stat-label">${s.label}</div>
+            <div class="stat-value">${s.value}</div>
+          </div>
+        `).join("");
+
+        const nodeSel = document.getElementById("nodeTypeFilter");
+        nodeTypes.forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = CLASS_META[t] ? CLASS_META[t].label : t;
+          nodeSel.appendChild(opt);
+        });
+
+        const relSel = document.getElementById("relTypeFilter");
+        relTypes.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          relSel.appendChild(opt);
+        });
+
+        document.getElementById("graphLegend").innerHTML = nodeTypes.map(t => `
+          <span class="legend-item">
+            <span class="legend-dot" style="background:${CLASS_META[t].color};"></span>
+            ${t}
+          </span>
+        `).join("");
+
+        // Member ego-network quick buttons
+        const memberRow = document.getElementById("memberQuickFilterRow");
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "preset-btn member-filter-btn is-active";
+        allBtn.dataset.member = "ALL";
+        allBtn.textContent = "전체 멤버";
+        memberRow.appendChild(allBtn);
+
+        memberNodes.forEach(m => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "preset-btn member-filter-btn";
+          b.dataset.member = m.id;
+          b.textContent = m.label;
+          memberRow.appendChild(b);
+        });
+
+        memberRow.querySelectorAll(".member-filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => selectMemberNetwork(btn.dataset.member));
+        });
+
+        const quickPicks = ["권은비", "최예나", "미야와키 사쿠라", "안유진", "르세라핌", "너무너무너무 1조"];
+        document.getElementById("quickNodePicks").innerHTML = quickPicks.map(name => `
+          <button type="button" class="preset-btn quick-pick-btn" data-node="${name}" style="padding:4px 10px; font-size:0.78rem;">${name}</button>
+        `).join("");
+        document.querySelectorAll(".quick-pick-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const found = simNodes.find(n => n.id === btn.dataset.node);
+            if (found) focusAndSelectNode(found);
+          });
+        });
+      }
+
+      function resizeGraphCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(rect.width, 300);
+        const h = window.innerWidth <= 768 ? 440 : 580;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initGraphExplorer() {
+        resizeGraphCanvas();
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const classAnchors = {
+          "인물": { x: w * 0.5, y: h * 0.5 },
+          "연예기획사": { x: w * 0.22, y: h * 0.24 },
+          "아이돌그룹": { x: w * 0.78, y: h * 0.24 },
+          "시간": { x: w * 0.5, y: h * 0.16 },
+          "유닛": { x: w * 0.22, y: h * 0.76 },
+          "해체 후 활동": { x: w * 0.78, y: h * 0.74 }
+        };
+
+        simNodes = GRAPH_DATA.nodes.map((n, idx) => {
+          const anchor = classAnchors[n.type] || { x: w / 2, y: h / 2 };
+          const angle = idx * 2.39996;
+          const spread = n.type === "인물" ? 85 : 135;
+          return {
+            ...n,
+            x: anchor.x + Math.cos(angle) * spread * (0.4 + (idx % 5) * 0.16),
+            y: anchor.y + Math.sin(angle) * spread * (0.4 + (idx % 5) * 0.16),
+            vx: 0,
+            vy: 0,
+            radius: (CLASS_META[n.type] && CLASS_META[n.type].radius) || 10,
+            color: (CLASS_META[n.type] && CLASS_META[n.type].color) || "#888"
+          };
+        });
+
+        const byId = new Map(simNodes.map(n => [n.id, n]));
+        simLinks = GRAPH_DATA.links
+          .map(l => ({ ...l, sourceNode: byId.get(l.source), targetNode: byId.get(l.target) }))
+          .filter(l => l.sourceNode && l.targetNode);
+
+        applyFilters();
+        startSimulation();
+      }
+
+      function applyFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        const presetRelMap = {
+          Q1: new Set(["소속되었다", "재데뷔하였다", "활동하였다"]),
+          Q2: new Set(["출연하였다", "선발되었다"]),
+          Q3: new Set(["참여하였다"])
+        };
+
+        const allowedLinks = simLinks.filter(l => {
+          if (filterRelType !== "ALL" && l.rel !== filterRelType) return false;
+          if (activePreset !== "ALL" && presetRelMap[activePreset] && !presetRelMap[activePreset].has(l.rel)) return false;
+          if (activeMemberFilter !== "ALL") {
+            if (l.sourceNode.id !== activeMemberFilter && l.targetNode.id !== activeMemberFilter) return false;
+          }
+          return true;
+        });
+
+        visibleLinkSet = new Set();
+        const connectedIds = new Set();
+        allowedLinks.forEach(l => {
+          const sMatchType = filterNodeType === "ALL" || l.sourceNode.type === filterNodeType;
+          const tMatchType = filterNodeType === "ALL" || l.targetNode.type === filterNodeType;
+          if (filterNodeType === "ALL" || sMatchType || tMatchType) {
+            visibleLinkSet.add(l);
+            connectedIds.add(l.sourceNode.id);
+            connectedIds.add(l.targetNode.id);
+          }
+        });
+
+        visibleNodeIds = new Set();
+        simNodes.forEach(n => {
+          const matchesQuery = !q || n.label.toLowerCase().includes(q);
+          const matchesType = filterNodeType === "ALL" || n.type === filterNodeType;
+          const matchesSubgraph = (activePreset === "ALL" && activeMemberFilter === "ALL") || connectedIds.has(n.id);
+          if (matchesQuery && matchesType && matchesSubgraph) {
+            if (filterRelType === "ALL" || connectedIds.has(n.id)) {
+              visibleNodeIds.add(n.id);
+            }
+          }
+        });
+
+        if (q) {
+          const matched = new Set(visibleNodeIds);
+          simLinks.forEach(l => {
+            if (matched.has(l.sourceNode.id)) {
+              visibleNodeIds.add(l.targetNode.id);
+              visibleLinkSet.add(l);
+            } else if (matched.has(l.targetNode.id)) {
+              visibleNodeIds.add(l.sourceNode.id);
+              visibleLinkSet.add(l);
+            }
+          });
+        }
+
+        const insightBox = document.getElementById("queryInsightBox");
+        if (activePreset !== "ALL" && QUERY_PRESETS[activePreset]) {
+          const p = QUERY_PRESETS[activePreset];
+          insightBox.innerHTML = `<strong style="color:var(--pink-deep);">${p.title}</strong><div style="margin-top:4px;">${p.description}</div>`;
+          insightBox.classList.add("is-visible");
+        } else if (activeMemberFilter !== "ALL") {
+          insightBox.innerHTML = `<strong style="color:var(--pink-deep);">멤버 집중 탐색: ${activeMemberFilter}</strong><div style="margin-top:4px;">선택한 멤버와 직접 연결된 소속사, 재데뷔/기존 그룹, 프로듀스48 유닛, 해체 후 공동 활동만 필터링해 보여줍니다.</div>`;
+          insightBox.classList.add("is-visible");
+        } else {
+          insightBox.classList.remove("is-visible");
+        }
+
+        simAlpha = Math.max(simAlpha, 0.35);
+      }
+
+      function selectMemberNetwork(memberName) {
+        activeMemberFilter = memberName;
+        document.querySelectorAll(".member-filter-btn").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.member === memberName);
+        });
+        applyFilters();
+        if (memberName !== "ALL") {
+          const mNode = simNodes.find(n => n.id === memberName);
+          if (mNode) focusAndSelectNode(mNode);
+        } else {
+          selectedNode = null;
+          drawGraph();
+        }
+      }
+
+      function startSimulation() {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        function tick() {
+          stepPhysics();
+          drawGraph();
+          animFrameId = requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      function stepPhysics() {
+        if (simAlpha < 0.008 && !draggingNode) return;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const activeNodes = simNodes.filter(n => visibleNodeIds.has(n.id));
+        const len = activeNodes.length;
+
+        for (let i = 0; i < len; i++) {
+          const a = activeNodes[i];
+          for (let j = i + 1; j < len; j++) {
+            const b = activeNodes[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy + 0.1;
+            if (distSq > 26000) continue;
+            const dist = Math.sqrt(distSq);
+            const force = (1750 / distSq) * simAlpha;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+            a.vx -= fx; a.vy -= fy;
+            b.vx += fx; b.vy += fy;
+          }
+        }
+
+        visibleLinkSet.forEach(l => {
+          const a = l.sourceNode;
+          const b = l.targetNode;
+          if (!visibleNodeIds.has(a.id) || !visibleNodeIds.has(b.id)) return;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const targetDist = l.rel === "출연하였다" ? 98 : 80;
+          const force = (dist - targetDist) * 0.025 * simAlpha;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.vx += fx; a.vy += fy;
+          b.vx -= fx; b.vy -= fy;
+        });
+
+        const cx = w / 2;
+        const cy = h / 2;
+        activeNodes.forEach(n => {
+          if (n === draggingNode) return;
+          n.vx += (cx - n.x) * 0.0035 * simAlpha;
+          n.vy += (cy - n.y) * 0.0035 * simAlpha;
+          n.vx *= 0.82;
+          n.vy *= 0.82;
+          n.x += n.vx;
+          n.y += n.vy;
+        });
+
+        simAlpha *= 0.985;
+      }
+
+      function drawGraph() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(w / 2 + camera.x, h / 2 + camera.y);
+        ctx.scale(camera.scale, camera.scale);
+        ctx.translate(-w / 2, -h / 2);
+
+        const neighborIds = new Set();
+        if (selectedNode) {
+          neighborIds.add(selectedNode.id);
+          visibleLinkSet.forEach(l => {
+            if (l.sourceNode === selectedNode) neighborIds.add(l.targetNode.id);
+            if (l.targetNode === selectedNode) neighborIds.add(l.sourceNode.id);
+          });
+        }
+
+        visibleLinkSet.forEach(l => {
+          if (!visibleNodeIds.has(l.sourceNode.id) || !visibleNodeIds.has(l.targetNode.id)) return;
+          const isHighlighted = selectedNode && (l.sourceNode === selectedNode || l.targetNode === selectedNode);
+          ctx.beginPath();
+          ctx.moveTo(l.sourceNode.x, l.sourceNode.y);
+          ctx.lineTo(l.targetNode.x, l.targetNode.y);
+          if (selectedNode) {
+            ctx.strokeStyle = isHighlighted ? "#B53D70" : "rgba(210, 180, 194, 0.2)";
+            ctx.lineWidth = isHighlighted ? 2.1 : 0.8;
+          } else {
+            ctx.strokeStyle = "rgba(205, 165, 184, 0.45)";
+            ctx.lineWidth = 1;
+          }
+          ctx.stroke();
+
+          if ((isHighlighted || activeMemberFilter !== "ALL") && camera.scale > 0.7) {
+            const mx = (l.sourceNode.x + l.targetNode.x) / 2;
+            const my = (l.sourceNode.y + l.targetNode.y) / 2;
+            ctx.font = "600 9.5px sans-serif";
+            ctx.fillStyle = "#B53D70";
+            ctx.textAlign = "center";
+            ctx.fillText(l.rel, mx, my - 3);
+          }
+        });
+
+        simNodes.forEach(n => {
+          if (!visibleNodeIds.has(n.id)) return;
+          const isSelected = n === selectedNode;
+          const isHovered = n === hoveredNode;
+          const dimmed = selectedNode && !neighborIds.has(n.id);
+
+          ctx.save();
+          ctx.globalAlpha = dimmed ? 0.2 : 1;
+
+          if (isSelected || isHovered) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + 5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(232, 141, 181, 0.35)";
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.fill();
+          ctx.lineWidth = isSelected ? 2.5 : 1.5;
+          ctx.strokeStyle = isSelected ? "#2F262B" : "#FFFFFF";
+          ctx.stroke();
+
+          const showLabel = n.type === "인물" || n.type === "아이돌그룹" || n.type === "연예기획사" ||
+            activeMemberFilter !== "ALL" || isSelected || isHovered ||
+            (selectedNode && neighborIds.has(n.id)) || camera.scale > 1.35;
+
+          if (showLabel) {
+            ctx.font = (n.type === "인물" || isSelected) ? "700 11px sans-serif" : "500 10px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#2F262B";
+            ctx.fillText(n.label, n.x, n.y + n.radius + 13);
+          }
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function screenToWorld(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = clientX - rect.left;
+        const sy = clientY - rect.top;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        return {
+          x: (sx - w / 2 - camera.x) / camera.scale + w / 2,
+          y: (sy - h / 2 - camera.y) / camera.scale + h / 2,
+          sx, sy
+        };
+      }
+
+      function findNodeAt(wx, wy) {
+        for (let i = simNodes.length - 1; i >= 0; i--) {
+          const n = simNodes[i];
+          if (!visibleNodeIds.has(n.id)) continue;
+          const dx = wx - n.x;
+          const dy = wy - n.y;
+          if (dx * dx + dy * dy <= (n.radius + 5) * (n.radius + 5)) return n;
+        }
+        return null;
+      }
+
+      function focusAndSelectNode(node) {
+        selectedNode = node;
+        updateInspector(node);
+        simAlpha = Math.max(simAlpha, 0.14);
+        drawGraph();
+      }
+
+      function updateInspector(node) {
+        const box = document.getElementById("nodeInspector");
+        if (!node) return;
+        const badgeColor = (CLASS_META[node.type] && CLASS_META[node.type].color) || "#B53D70";
+        const propEntries = Object.entries(node.props || {});
+        const connected = [];
+        simLinks.forEach(l => {
+          if (l.sourceNode === node) connected.push({ other: l.targetNode, rel: l.rel, dir: "→" });
+          else if (l.targetNode === node) connected.push({ other: l.sourceNode, rel: l.rel, dir: "←" });
+        });
+
+        box.innerHTML = `
+          <div>
+            <span class="inspector-class-badge" style="background:${badgeColor};">${node.type}</span>
+            <h3 class="inspector-node-title">${node.label}</h3>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">${node.desc}</div>
+          </div>
+
+          <div class="prop-box">
+            <strong style="display:block; margin-bottom:6px; color:var(--pink-deep);">속성 정보 (Properties)</strong>
+            ${propEntries.length ? propEntries.map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join("") : "<div>기본 식별 속성만 등록됨</div>"}
+          </div>
+
+          <div>
+            <strong style="display:block; margin-bottom:8px; font-size:0.88rem;">연결된 노드 및 관계 (${connected.length}건)</strong>
+            <ul class="edge-list">
+              ${connected.map(c => `
+                <li>
+                  <button type="button" class="edge-item-btn" data-jump="${c.other.id}">
+                    <span>${c.other.label} <small style="color:var(--text-muted);">(${c.other.type})</small></span>
+                    <span class="edge-rel-tag">${c.dir} ${c.rel}</span>
+                  </button>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+
+        box.querySelectorAll(".edge-item-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = simNodes.find(n => n.id === btn.dataset.jump);
+            if (target) {
+              visibleNodeIds.add(target.id);
+              focusAndSelectNode(target);
+            }
+          });
+        });
+      }
+
+      // Pointer Events
+      let downPos = { x: 0, y: 0 };
+      canvas.addEventListener("pointerdown", (e) => {
+        const pt = screenToWorld(e.clientX, e.clientY);
+        downPos = { x: e.clientX, y: e.clientY };
+        const hit = findNodeAt(pt.x, pt.y);
+        if (hit) {
+          draggingNode = hit;
+          canvas.setPointerCapture(e.pointerId);
+        } else {
+          isPanning = true;
+          panStart = { x: e.clientX - camera.x, y: e.clientY - camera.y };
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const pt = screenToWorld(e.clientX, e.clientY);
+        if (draggingNode) {
+          draggingNode.x = pt.x;
+          draggingNode.y = pt.y;
+          simAlpha = Math.max(simAlpha, 0.25);
+          drawGraph();
+          return;
+        }
+        if (isPanning) {
+          camera.x = e.clientX - panStart.x;
+          camera.y = e.clientY - panStart.y;
+          drawGraph();
+          return;
+        }
+        const hit = findNodeAt(pt.x, pt.y);
+        hoveredNode = hit;
+        const tip = document.getElementById("graphTooltip");
+        if (hit) {
+          tip.style.display = "block";
+          tip.style.left = Math.min(pt.sx + 12, canvas.clientWidth - 180) + "px";
+          tip.style.top = Math.max(pt.sy - 36, 8) + "px";
+          tip.innerHTML = `<strong>${hit.label}</strong><br/><span style="opacity:0.85;">${hit.type}</span>`;
+        } else {
+          tip.style.display = "none";
+        }
+        drawGraph();
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+        if (draggingNode && moved < 6) {
+          focusAndSelectNode(draggingNode);
+        } else if (!draggingNode && isPanning && moved < 5) {
+          selectedNode = null;
+          drawGraph();
+        }
+        draggingNode = null;
+        isPanning = false;
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        camera.scale = Math.min(2.8, Math.max(0.4, camera.scale * factor));
+        drawGraph();
+      }, { passive: false });
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        camera.scale = Math.min(2.8, camera.scale * 1.18);
+        drawGraph();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        camera.scale = Math.max(0.4, camera.scale * 0.85);
+        drawGraph();
+      });
+      document.getElementById("fitGraphBtn").addEventListener("click", () => {
+        camera = { x: 0, y: 0, scale: 0.92 };
+        drawGraph();
+      });
+
+      document.getElementById("graphSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        applyFilters();
+        drawGraph();
+      });
+      document.getElementById("nodeTypeFilter").addEventListener("change", (e) => {
+        filterNodeType = e.target.value;
+        applyFilters();
+        drawGraph();
+      });
+      document.getElementById("relTypeFilter").addEventListener("change", (e) => {
+        filterRelType = e.target.value;
+        applyFilters();
+        drawGraph();
+      });
+
+      function applyPresetChoice(presetKey) {
+        activePreset = presetKey;
+        document.querySelectorAll(".preset-btn[data-preset]").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.preset === presetKey);
+        });
+        applyFilters();
+        drawGraph();
+      }
+
+      document.querySelectorAll(".preset-btn[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => applyPresetChoice(btn.dataset.preset));
+      });
+
+      document.getElementById("resetGraphBtn").addEventListener("click", () => {
+        searchQuery = "";
+        filterNodeType = "ALL";
+        filterRelType = "ALL";
+        activePreset = "ALL";
+        activeMemberFilter = "ALL";
+        selectedNode = null;
+        camera = { x: 0, y: 0, scale: 0.92 };
+        document.getElementById("graphSearchInput").value = "";
+        document.getElementById("nodeTypeFilter").value = "ALL";
+        document.getElementById("relTypeFilter").value = "ALL";
+        document.querySelectorAll(".preset-btn[data-preset]").forEach(b => b.classList.toggle("is-active", b.dataset.preset === "ALL"));
+        document.querySelectorAll(".member-filter-btn").forEach(b => b.classList.toggle("is-active", b.dataset.member === "ALL"));
+        applyFilters();
+        drawGraph();
+      });
+
+      // Cross-section triggers (Section 2 Member cards & Section 5 Analysis jump buttons)
+      designGrid.querySelectorAll("[data-focus-member]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const member = btn.dataset.focusMember;
+          document.getElementById("sec-explorer").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => selectMemberNetwork(member), 350);
+        });
+      });
+
+      document.querySelectorAll(".jump-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const preset = btn.dataset.jumpPreset;
+          document.getElementById("sec-explorer").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => {
+            activeMemberFilter = "ALL";
+            document.querySelectorAll(".member-filter-btn").forEach(b => b.classList.toggle("is-active", b.dataset.member === "ALL"));
+            selectedNode = null;
+            applyPresetChoice(preset);
+          }, 350);
+        });
+      });
+
+      function jumpToExplorerNode(nodeId, presetKey) {
+        document.getElementById("sec-explorer").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          searchQuery = "";
+          filterNodeType = "ALL";
+          filterRelType = "ALL";
+          activeMemberFilter = "ALL";
+          document.getElementById("graphSearchInput").value = "";
+          document.getElementById("nodeTypeFilter").value = "ALL";
+          document.getElementById("relTypeFilter").value = "ALL";
+          document.querySelectorAll(".member-filter-btn").forEach(b => b.classList.toggle("is-active", b.dataset.member === "ALL"));
+          applyPresetChoice(presetKey || "ALL");
+          const target = simNodes.find(n => n.id === nodeId);
+          if (target) {
+            visibleNodeIds.add(target.id);
+            focusAndSelectNode(target);
+          }
+        }, 350);
+      }
+
+      function jumpToExplorerMember(memberId) {
+        document.getElementById("sec-explorer").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          searchQuery = "";
+          filterNodeType = "ALL";
+          filterRelType = "ALL";
+          activePreset = "ALL";
+          document.getElementById("graphSearchInput").value = "";
+          document.getElementById("nodeTypeFilter").value = "ALL";
+          document.getElementById("relTypeFilter").value = "ALL";
+          document.querySelectorAll(".preset-btn[data-preset]").forEach(b => b.classList.toggle("is-active", b.dataset.preset === "ALL"));
+          selectMemberNetwork(memberId);
+        }, 350);
+      }
+
+      document.querySelectorAll("[data-explorer-member]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToExplorerMember(btn.dataset.explorerMember));
+      });
+      document.querySelectorAll("[data-explorer-node]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToExplorerNode(btn.dataset.explorerNode, btn.dataset.explorerPreset || "ALL"));
+      });
+
+      // Research Findings Section: Interactive RQ2 Program Node Inspector
+      const rq2Notes = {
+        "문명특급": "최예나와 이채연이 2021년 함께 출연한 국내 웹예능 노드로, 해체 직후에도 예능 콘텐츠를 매개로 한 재연결 접점을 보여줍니다.",
+        "전효성의 꿈꾸는 라디오": "최예나와 이채연이 2021년 공동 출연한 라디오 노드로, 문명특급과 함께 두 멤버의 반복적인 미디어 접점을 형성합니다.",
+        "クイズTHE違和感": "미야와키 사쿠라, 야부키 나코, 혼다 히토미 3인이 2021년 함께 출연한 일본 예능 프로그램으로, 다자간 공동 출연 접점을 보여줍니다.",
+        "ロクいち！福岡": "미야와키 사쿠라와 야부키 나코가 2021년 함께 출연한 방송 노드로, 구축 중 target_id(A02→A01) 오류 수정 후 그래프에 복원된 사례이기도 합니다."
+      };
+
+      function renderRq2Detail(programId) {
+        const panel = document.getElementById("rq2DetailPanel");
+        if (!panel) return;
+        document.querySelectorAll("#rq2ProgramList .rq2-program-card").forEach(card => {
+          card.classList.toggle("is-selected", card.dataset.rq2Program === programId);
+        });
+
+        const node = GRAPH_DATA.nodes.find(n => n.id === programId);
+        if (!node) return;
+        const connectedMembers = GRAPH_DATA.links
+          .filter(l => l.target === programId)
+          .map(l => l.source);
+
+        panel.innerHTML = `
+          <div>
+            <span class="inspector-class-badge" style="background:var(--cls-activity);">${node.type}</span>
+            <h4 style="margin:2px 0 4px; font-size:1.12rem; color:var(--text-main);">${node.label}</h4>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${node.desc}</div>
+          </div>
+
+          <div class="prop-box">
+            <strong style="display:block; margin-bottom:6px; color:var(--pink-deep);">연결된 멤버 (${connectedMembers.length}명)</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${connectedMembers.map(m => `<button type="button" class="node-pill-btn rq2-detail-member-btn" data-member-jump="${m}">${m}</button>`).join("")}
+            </div>
+          </div>
+
+          <p style="margin:0; font-size:0.84rem; color:var(--text-muted); line-height:1.58;">
+            ${rq2Notes[programId] || "동일 활동 노드에 연결된 공식 공동 출연 접점입니다."}
+          </p>
+
+          <button type="button" class="btn-secondary" id="rq2JumpNodeBtn" style="width:100%; justify-content:center; padding:8px 12px; font-size:0.82rem;">
+            Data Explorer에서 '${node.label}' 노드 보기 →
+          </button>
+        `;
+
+        panel.querySelectorAll(".rq2-detail-member-btn").forEach(b => {
+          b.addEventListener("click", () => jumpToExplorerMember(b.dataset.memberJump));
+        });
+        const jumpBtn = document.getElementById("rq2JumpNodeBtn");
+        if (jumpBtn) {
+          jumpBtn.addEventListener("click", () => jumpToExplorerNode(programId, "Q2"));
+        }
+      }
+
+      document.querySelectorAll("[data-rq2-select]").forEach(btn => {
+        btn.addEventListener("click", () => renderRq2Detail(btn.dataset.rq2Select));
+      });
+      renderRq2Detail("문명특급");
+
+      window.addEventListener("resize", () => {
+        resizeGraphCanvas();
+        drawGraph();
+      });
+
+      renderExplorerChrome();
+      initGraphExplorer();
+    })();
+  </script>
+</body>
+</html>
